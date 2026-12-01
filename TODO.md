@@ -14,7 +14,7 @@
 - [ ] Add those URLs to `sameAs` in `lib/site.ts`.
 - [x] Keep the founder details in `lib/site.ts` as:
   - Vivek Bhange
-  - https://linkedin.com/in/viveksainathbhange/
+  - https://www.linkedin.com/in/vivek-bhange/
 
 ## Analytics and social previews
 

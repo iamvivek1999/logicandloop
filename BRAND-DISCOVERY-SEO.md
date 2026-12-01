@@ -99,7 +99,7 @@ Use the same information on the website and every official profile:
 Company: Logic & Loop
 Website: https://logicandloop.vivekbhange.tech
 Founder: Vivek Bhange
-Founder LinkedIn: https://linkedin.com/in/viveksainathbhange/
+Founder LinkedIn: https://www.linkedin.com/in/vivek-bhange/
 Email: logicandloophq@gmail.com
 Location: India
 ```
