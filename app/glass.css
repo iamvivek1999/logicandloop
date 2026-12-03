@@ -1,0 +1,70 @@
+/* =====================================================================
+   Liquid glass for the floating nav (.snav) and the floating CTA (.dock):
+   thick glass with a lit rim and a soft sheen. It reads what sits behind it:
+   components/Glass.tsx sets data-nav-on / data-dock-on on <html> to "dark" or
+   "light" as you scroll, and the ink and tint flip to match. Light is the
+   default; the home page starts dark (its hero is a dark photo).
+   ===================================================================== */
+
+/* Light background behind (the default) */
+.snav, .dock {
+  --g-bg: linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(255, 255, 255, .32));
+  --g-edge: rgba(255, 255, 255, .9);
+  --g-filter: blur(10px) saturate(200%) brightness(1.08);
+  --g-shadow:
+    0 18px 40px -20px rgba(11, 38, 34, .45),
+    inset 0 1px 1px #fff,
+    inset 0 -1px 1px rgba(18, 54, 58, .08),
+    inset 0 -10px 20px -12px rgba(255, 255, 255, .7);
+  --g-ink: #12201f; --g-muted: #46524d; --g-hover: rgba(18, 54, 58, .07);
+}
+
+/* Dark background behind */
+html[data-nav-on="dark"] .snav,
+html[data-dock-on="dark"] .dock,
+html:not([data-nav-on]):has(main > .hh:first-child) .snav {
+  --g-bg: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(255, 255, 255, .06));
+  --g-edge: rgba(255, 255, 255, .35);
+  --g-shadow:
+    0 18px 40px -18px rgba(0, 0, 0, .55),
+    inset 0 1px 1px rgba(255, 255, 255, .75),
+    inset 0 -1px 1px rgba(255, 255, 255, .18),
+    inset 0 0 0 1px rgba(255, 255, 255, .08),
+    inset 0 -10px 20px -12px rgba(255, 255, 255, .25);
+  --g-ink: #fff; --g-muted: rgba(255, 255, 255, .78); --g-hover: rgba(255, 255, 255, .16);
+}
+
+.snav__pill, .dock {
+  background: var(--g-bg);
+  border: 1px solid var(--g-edge);
+  -webkit-backdrop-filter: var(--g-filter);
+  backdrop-filter: var(--g-filter);
+  box-shadow: var(--g-shadow);
+  color: var(--g-ink);
+  transition: color .35s, border-color .35s, box-shadow .35s;
+}
+.snav.is-scrolled .snav__pill { background: var(--g-bg); }
+.snav { --ink: var(--g-ink); }
+.snav__line i, .snav__search { color: var(--g-muted); }
+.snav__search:hover, .snav__l:hover, .snav__l.is-open { background: var(--g-hover); color: var(--g-ink); }
+.snav__menu { background: var(--g-hover); color: var(--g-ink); }
+
+/* Over dark: a white logo, and the dark "Let's talk" button turns light so it stays visible. */
+html[data-nav-on="dark"] .snav__brand svg,
+html:not([data-nav-on]):has(main > .hh:first-child) .snav__brand svg { filter: brightness(0) invert(1); }
+html[data-nav-on="dark"] .snav__cta,
+html:not([data-nav-on]):has(main > .hh:first-child) .snav__cta { background: rgba(255, 255, 255, .92); color: #12201f !important; }
+html[data-nav-on="dark"] .snav__cta:hover { background: #fff; }
+
+/* The dropdown panels stay mostly solid so the long lists read easily. */
+.snav__mega {
+  background: rgba(255, 255, 255, .85); color: #12201f;
+  border: 1px solid rgba(255, 255, 255, .7);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+}
+
+/* Without backdrop blur, fall back to solid white pills. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .snav__pill, .dock { background: rgba(255, 255, 255, .94); color: #12201f; --g-ink: #12201f; --g-muted: #46524d; }
+  html .snav__brand svg { filter: none; }
+}

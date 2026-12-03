@@ -20,7 +20,7 @@ a.h-chip:hover { border-color: rgba(240, 171, 22, .7); color: #fff; }
 .h-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--marigold); box-shadow: 0 0 0 4px rgba(240, 171, 22, .2); }
 .h-chip span { color: var(--marigold); }
 .h-hero__swap { animation: h-rise .9s var(--ease-out) both; }
-.h-hero__h { margin-top: 20px; font: 650 clamp(2.6rem, 1rem + 4.2vw, 5.2rem)/.96 var(--sans); letter-spacing: -0.05em; color: #eef0eb; text-wrap: balance; }
+.h-hero__h { margin-top: 20px; font: 420 clamp(2.6rem, 1rem + 4.2vw, 5.2rem)/1 var(--v2-serif); font-size-adjust: from-font; letter-spacing: -0.03em; color: #eef0eb; text-wrap: balance; }
 .h-hero__h span { display: block; }
 .h-hero__p { margin-top: 18px; max-width: 32em; font-size: 1.18rem; line-height: 1.55; color: #c3d0c9; }
 @keyframes h-rise { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }

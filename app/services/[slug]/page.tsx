@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaBand from "@/components/CtaBand";
-import { Check } from "@/components/Icons";
-import { groupName, serviceBySlug, servicePhoto, services } from "@/lib/services";
-import Photo, { Cover, hasCover } from "@/components/Photo";
+import { groupName, serviceBySlug, servicePhoto, services, type Service } from "@/lib/services";
+import { hasCover } from "@/components/Photo";
 import { baseOpenGraph, bookingHref, bookingReady, site } from "@/lib/site";
 import Faq from "@/components/fx/Faq";
-import TextRoll from "@/components/fx/TextRoll";
 import { searchTitle } from "@/lib/search-titles";
+import { ArrowButton, HeroV2 } from "@/components/v2/parts";
+import { CheckListV2, RowTable, SectionV2, StepsV2 } from "@/components/v2/kit";
+import ServiceFigure from "@/components/v2/ServiceFigure";
+import "@/app/v2-pages-b.css";
 
 export const dynamicParams = false;
 
@@ -31,6 +33,8 @@ const defaultSteps: [string, string][] = [
   ["Build", "Weekly demos on a live link, so you can steer early."],
   ["Launch & improve", "We ship, measure and keep improving, or hand over with full docs."],
 ];
+
+type Props = { s: Service; prev: Service; next: Service; related: (Service | undefined)[] };
 
 export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -62,85 +66,77 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([breadcrumbJsonLd, serviceJsonLd]) }} />
-      <header className="page-head">
-        <div className="wrap page-head__grid">
-          <div>
-            <ol className="crumbs" aria-label="Breadcrumb">
-              <li><Link href="/">Home</Link></li>
-              <li><Link href="/services">Services</Link></li>
-              <li aria-current="page">{s.name}</li>
-            </ol>
-            <p className="kicker" style={{ marginBottom: 18 }}>{groupName(s.group)}</p>
-            <h1 className="display">{s.name}</h1>
-            <p className="lead">{s.intro}</p>
-          </div>
-          {hasCover(s.slug)
-            ? <Cover id={s.slug} className="page-head__img" priority sizes="(max-width: 860px) 100vw, 42vw" />
-            : <Photo name={servicePhoto(s)} className="page-head__img" priority sizes="(max-width: 860px) 100vw, 42vw" />}
-        </div>
-      </header>
-
-      <section className="section" style={{ paddingTop: 64 }}>
-        <div className="wrap detail">
-          <div>
-            <h2 className="sub-h">What you get</h2>
-            <ul className="deliver">
-              {s.deliverables.map((d) => (
-                <li key={d}><Check />{d}</li>
-              ))}
-            </ul>
-
-            <h2 className="sub-h">How it runs</h2>
-            <ol className="deliver" style={{ listStyle: "none" }}>
-              {(s.steps ?? defaultSteps).map(([h, p], i) => (
-                <li key={h}><span style={{ color: "var(--accent)", fontWeight: 700 }}>{i + 1}</span><span><b>{h}.</b> {p}</span></li>
-              ))}
-            </ol>
-
-            <h2 className="sub-h">Questions</h2>
-            <Faq items={s.faqs} />
-
-            {(s.group === "automate" || s.group === "ai") && (
-              <p className="muted" style={{ marginTop: 20 }}>
-                Not sure it is worth automating? <Link href="/hours-calculator">Estimate the hours it could give back</Link>.
-              </p>
-            )}
-
-            {related.length > 0 && (
-              <>
-                <h2 className="sub-h">Often paired with</h2>
-                <ul className="chips">
-                  {related.map((r) => (
-                    <li key={r!.slug}><Link className="chip" href={`/services/${r!.slug}`}>{r!.name}</Link></li>
-                  ))}
-                </ul>
-              </>
-            )}
-
-            <nav className="pager" aria-label="More services">
-              <Link href={`/services/${prev.slug}`}><small>Previous service</small><strong>{prev.name}</strong></Link>
-              <Link href={`/services/${next.slug}`}><small>Next service</small><strong>{next.name}</strong></Link>
-            </nav>
-          </div>
-
-          <aside className="sheet" aria-label="Service summary">
-            <dl>
-              <div><dt>Typical timeline</dt><dd>{s.timeline}</dd></div>
-              <div><dt>How we charge</dt><dd>{s.engagement}</dd></div>
-              <div>
-                <dt>Usual stack</dt>
-                <dd className="sheet__stack">{s.stack.map((t) => <span key={t}>{t}</span>)}</dd>
-              </div>
-            </dl>
-            <div className="sheet__actions">
-              <Link className="btn btn--primary btn--block roll-host" href={`/contact?topic=${s.slug}`}><TextRoll>Get a fixed quote</TextRoll></Link>
-              <a className="btn btn--outline btn--block roll-host" href={bookingHref} {...(bookingReady ? { target: "_blank", rel: "noopener" } : {})}><TextRoll>Book a 30-minute call</TextRoll></a>
-            </div>
-          </aside>
-        </div>
-      </section>
-
+      <NewHead s={s} />
+      <NewBody s={s} prev={prev} next={next} related={related} />
       <CtaBand topic={s.slug} />
+    </>
+  );
+}
+
+/* New header and body, the industries-style redesign. */
+function NewHead({ s }: { s: Service }) {
+  return (
+    <HeroV2
+      crumbs={[{ href: "/", label: "Home" }, { href: "/services", label: "Services" }, { label: s.name }]}
+      kicker={groupName(s.group)}
+      title={s.name}
+      intro={s.intro}
+      cta="Tell us your business problem"
+      ctaHref={`/contact?topic=${s.slug}`}
+      image={hasCover(s.slug) ? { cover: s.slug } : { photo: servicePhoto(s) }}
+      footnote={<p className="v2-stack"><span>Usual stack</span>{s.stack.map((t) => <b key={t}>{t}</b>)}</p>}
+    />
+  );
+}
+
+function NewBody({ s, prev, next, related }: Props) {
+  const paired = related.filter((r) => r !== undefined);
+  return (
+    <>
+      <SectionV2 id="get" align="left" title="What you get">
+        <div className="v2-getfig">
+          <div className="v2x-checks2"><CheckListV2 items={s.deliverables} /></div>
+          <ServiceFigure slug={s.slug} label={`Line drawing for ${s.name}`} />
+        </div>
+      </SectionV2>
+
+      <SectionV2 id="runs" tone="mist" align="left" title="How it runs">
+        <StepsV2 steps={(s.steps ?? defaultSteps).map(([h, p]) => ({ h, p }))} />
+      </SectionV2>
+
+      <SectionV2 id="summary" tone="sage" align="left" kicker="Service summary" title="At a glance">
+        <dl className="v2x-sheet">
+          <div><dt>Typical timeline</dt><dd>{s.timeline}</dd></div>
+          <div><dt>How we charge</dt><dd>{s.engagement}</dd></div>
+          <div>
+            <dt>Usual stack</dt>
+            <dd className="v2x-chips">{s.stack.map((t) => <span key={t}>{t}</span>)}</dd>
+          </div>
+        </dl>
+        <div className="v2x-actions">
+          <ArrowButton href={`/contact?topic=${s.slug}`}>Get a fixed quote</ArrowButton>
+          <span className="v2x-ab-line"><ArrowButton href={bookingHref} tone="light" external={bookingReady}>Book a 30-minute call</ArrowButton></span>
+        </div>
+        {(s.group === "automate" || s.group === "ai") && (
+          <p className="v2x-note">
+            Not sure it is worth automating? <Link href="/hours-calculator">Estimate the hours it could give back</Link>.
+          </p>
+        )}
+      </SectionV2>
+
+      <SectionV2 id="paired" title={paired.length > 0 ? "Often paired with" : undefined} tight={paired.length === 0}>
+        {paired.length > 0 && (
+          <RowTable rows={paired.map((r) => ({ href: `/services/${r.slug}`, icon: r.group, name: r.name, text: r.short, chips: [r.timeline] }))} />
+        )}
+        <nav className={`v2x-pager${paired.length > 0 ? " v2x-pager--gap" : ""}`} aria-label="More services">
+          <Link href={`/services/${prev.slug}`}><small>Previous service</small><strong>{prev.name}</strong></Link>
+          <Link href={`/services/${next.slug}`}><small>Next service</small><strong>{next.name}</strong></Link>
+        </nav>
+      </SectionV2>
+
+      <SectionV2 id="faq" tone="mist" title="Questions">
+        <div className="v2-faq"><Faq items={s.faqs} /></div>
+      </SectionV2>
     </>
   );
 }

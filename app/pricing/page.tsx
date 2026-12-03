@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/fx/Faq";
 import { HoursCalc } from "@/components/HomeParts";
-import { baseOpenGraph, bookingHref, site } from "@/lib/site";
+import { baseOpenGraph, bookingHref, bookingReady, site } from "@/lib/site";
+import { ArrowButton, HeroV2 } from "@/components/v2/parts";
+import { CheckListV2, RowTable, SectionV2, type IconName } from "@/components/v2/kit";
 import "@/app/zen.css";
+import "@/app/v2-pages-b.css";
 
 const description =
   "How Logic & Loop prices its work: fixed-scope projects, monthly plans, a pay-on-results Minute One pilot and per-drive or yearly talent assessment. A written scope and a clear price before any work starts.";
@@ -45,6 +47,7 @@ const tiers = [
     cta: "Plan a drive", href: "/services/online-assessments",
   },
 ];
+const addonIcons: IconName[] = ["shield", "people", "education"];
 const addons = [
   { b: "Maintenance & AMC", s: "Updates, monitoring and fixes for software you already run.", href: "/services/maintenance-amc" },
   { b: "Dedicated developers", s: "Engineers who join your team for a month or more.", href: "/services/dedicated-developers" },
@@ -75,68 +78,73 @@ export default function Pricing() {
     },
   ];
   return (
-    <div className="z">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="page-head">
-        <div className="wrap">
-          <ol className="crumbs" aria-label="Breadcrumb"><li><Link href="/">Home</Link></li><li aria-current="page">Pricing</li></ol>
-          <h1 className="display">Know the number <span className="tone">before work starts.</span></h1>
-          <p className="lead">We sell outcomes, not seats. Pick the way of working that fits; every option starts with a written scope and a clear price.</p>
-        </div>
-      </header>
+      <NewHead />
+      <NewBody />
+      <CtaBand title="Get a number for your project." text="A 30-minute call tells you which way of working fits, what it would take and roughly what it would cost." />
+    </>
+  );
+}
 
-      <section className="z-sec" aria-label="Ways to work with us">
-        <div className="z-wrap">
-          <div className="zp-tiers">
-            {tiers.map((t) => (
-              <article key={t.name} className={`zp-tier${t.pop ? " is-pop" : ""}`}>
-                {t.pop && <span className="zp-tier__pop">Recommended</span>}
-                <h3>{t.name}</h3>
-                <p className="zp-for">{t.for}</p>
-                <p className="zp-price">{t.price}<small>{t.note}</small></p>
-                <ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>
-                <Link className={`z-btn ${t.pop ? "z-btn--sun" : "z-btn--line"}`} href={t.href}>{t.cta}</Link>
-              </article>
-            ))}
-          </div>
-          <p className="z-more" style={{ color: "var(--mute)" }}>Not sure which fits? <a className="z-link" href={bookingHref}>Book a free 30-minute call</a> and we&rsquo;ll tell you.</p>
-        </div>
-      </section>
+/* New header and body, the industries-style redesign. */
+function NewHead() {
+  return (
+    <HeroV2
+      crumbs={[{ href: "/", label: "Home" }, { label: "Pricing" }]}
+      title="Know the number before work starts."
+      intro="We sell outcomes, not seats. Pick the way of working that fits; every option starts with a written scope and a clear price."
+      cta="Get a fixed quote"
+      ctaHref="/contact"
+      secondary={{ href: bookingHref, label: "Book a free 30-minute call", external: bookingReady }}
+      image={{ photo: "desk-laptop" }}
+    />
+  );
+}
 
-      <section className="z-sec z-sec--soft" aria-labelledby="zp-add">
-        <div className="z-wrap">
-          <div className="z-head"><p className="z-over z-over--dark">Add-ons</p><h2 id="zp-add" className="z-h2">Add what you need, when you need it.</h2></div>
-          <div className="zp-addons">
-            {addons.map((a) => <Link key={a.b} href={a.href} className="zp-addon"><b>{a.b}</b><span>{a.s}</span><span className="z-link">Learn more →</span></Link>)}
-          </div>
+function NewBody() {
+  return (
+    <>
+      <SectionV2 id="ways" title="Ways to work with us.">
+        <div className="v2x-tiers">
+          {tiers.map((t) => (
+            <article key={t.name} className={`v2x-tier${t.pop ? " is-pop" : ""}`}>
+              {t.pop && <span className="v2x-tier__pop">Recommended</span>}
+              <h3 className="v2-serif">{t.name}</h3>
+              <p className="v2x-tier__for">{t.for}</p>
+              <p className="v2x-tier__price">{t.price}<small>{t.note}</small></p>
+              <CheckListV2 items={t.items} />
+              <div className={`v2x-tier__cta${t.pop ? "" : " v2x-ab-line"}`}>
+                <ArrowButton href={t.href} tone={t.pop ? "dark" : "light"}>{t.cta}</ArrowButton>
+              </div>
+            </article>
+          ))}
         </div>
-      </section>
+        <p className="v2x-more">Not sure which fits? <a className="v2x-link" href={bookingHref}>Book a free 30-minute call</a> and we&rsquo;ll tell you.</p>
+      </SectionV2>
 
-      <section className="z-startup" aria-labelledby="zp-st">
-        <div className="z-wrap z-startup__in">
+      <SectionV2 id="addons" tone="mist" align="left" kicker="Add-ons" title="Add what you need, when you need it.">
+        <RowTable rows={addons.map((a, i) => ({ href: a.href, icon: addonIcons[i], name: a.b, text: a.s, chips: ["Learn more"] }))} />
+      </SectionV2>
+
+      <SectionV2 id="startups" tone="night">
+        <div className="v2x-band">
           <div>
-            <p className="z-over">Logic &amp; Loop for Startups</p>
-            <h2 id="zp-st" className="z-h2">Early-stage? Start with a free architecture review.</h2>
+            <p className="v2-s__kicker">Logic &amp; Loop for Startups</p>
+            <h2 id="startups-h" className="v2-serif v2-s__h">Early-stage? Start with a free architecture review.</h2>
             <p>We review your plan, tell you what to build first and what to skip, and quote a fixed-price MVP if you want us to build it.</p>
           </div>
-          <Link className="z-btn z-btn--sun" href="/contact?topic=mvp-for-startups">Apply for a review</Link>
+          <ArrowButton href="/contact?topic=mvp-for-startups" tone="light">Apply for a review</ArrowButton>
         </div>
-      </section>
+      </SectionV2>
 
-      <section className="z-sec" aria-labelledby="zp-calc">
-        <div className="z-wrap">
-          <div className="z-head"><p className="z-over z-over--dark">See what you could save</p><h2 id="zp-calc" className="z-h2">How much repetitive work could your team hand off?</h2></div>
-          <HoursCalc />
-        </div>
-      </section>
+      <SectionV2 id="calc" kicker="See what you could save" title="How much repetitive work could your team hand off?">
+        <HoursCalc />
+      </SectionV2>
 
-      <section className="z-sec z-sec--soft" aria-labelledby="zp-faq">
-        <div className="z-wrap z-faq">
-          <div className="z-head"><p className="z-over z-over--dark">FAQ</p><h2 id="zp-faq" className="z-h2">Pricing questions, answered.</h2></div>
-          <Faq items={qa} />
-        </div>
-      </section>
-      <CtaBand title="Get a number for your project." text="A 30-minute call tells you which way of working fits, what it would take and roughly what it would cost." />
-    </div>
+      <SectionV2 id="faq" tone="mist" kicker="FAQ" title="Pricing questions, answered.">
+        <div className="v2-faq"><Faq items={qa} /></div>
+      </SectionV2>
+    </>
   );
 }

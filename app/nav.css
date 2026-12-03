@@ -17,11 +17,11 @@
 .snav__cta { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 20px; border-radius: 999px; background: var(--spr); color: #fff !important; font: 600 15px var(--sans); white-space: nowrap; transition: background-color .2s; }
 .snav__cta:hover { background: #0b2622; }
 .snav__menu { display: none; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--mist); color: var(--ink); place-items: center; cursor: pointer; }
-.snav :focus-visible { outline: 2px solid #f0ab16; outline-offset: 2px; }
+.snav :focus-visible { outline: 2px solid var(--g-ink, #12201f); outline-offset: 2px; } /* ink of the glass: dark on light, white on dark */
 @media (max-width: 1120px) { .snav__links { display: none; } .snav__end { margin-left: auto; } .snav__menu { display: grid; } }
 @media (max-width: 560px) { .snav__search span { display: none; } .snav__search { padding: 0 12px; } .snav__brand { padding: 0 14px; } .snav__brand span { display: none; } .snav__cta { padding: 0 16px; } }
 
-.snav__mega { pointer-events: auto; position: absolute; top: 66px; left: 50%; translate: -50% 0; width: min(1120px, calc(100vw - 32px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, .96); border: 1px solid #fff; backdrop-filter: blur(20px); box-shadow: 0 40px 80px -30px rgba(18, 54, 58, .4); transform-origin: top center; color: var(--ink); }
+.snav__mega { pointer-events: auto; position: absolute; top: 66px; left: 50%; translate: -50% 0; width: min(1120px, calc(100% - 32px)); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding: 28px; border-radius: 22px; background: rgba(255, 255, 255, .96); border: 1px solid #fff; backdrop-filter: blur(20px); box-shadow: 0 40px 80px -30px rgba(18, 54, 58, .4); transform-origin: top center; color: var(--ink); }
 .snav__col { display: grid; gap: 2px; align-content: start; }
 .snav__colh { margin-bottom: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font: 650 14px var(--sans); color: var(--spr); }
 .snav__col a { padding: 5px 0; font-size: 14.5px; color: #4f5b57; }
@@ -43,7 +43,7 @@
 .snav__lede { grid-column: 1 / -1; max-width: 36ch; font: 500 clamp(1.25rem, 1rem + .7vw, 1.6rem) / 1.25 var(--sans); letter-spacing: -0.025em; }
 .snav__lede em, .snav__rows em { font-family: var(--serif); font-style: italic; font-weight: 400; }
 .snav__lede em { color: #1b5650; }
-.snav__mega--loop { width: min(760px, calc(100vw - 32px)); grid-template-columns: 1fr; gap: 18px; }
+.snav__mega--loop { width: min(760px, calc(100% - 32px)); grid-template-columns: 1fr; gap: 18px; }
 .snav__rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
 .snav__rows a { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto 18px; align-items: center; gap: 16px; padding: 15px 8px; border-bottom: 1px solid var(--line); transition: background-color .2s, padding .3s var(--ease-out); }
 .snav__rows a:hover, .snav__rows a[aria-current="page"] { background: #fbfbf8; padding-left: 16px; }

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { HoursCalc } from "@/components/HomeParts";
 import CtaBand from "@/components/CtaBand";
 import { baseOpenGraph, site } from "@/lib/site";
+import { HeroV2 } from "@/components/v2/parts";
+import "@/app/v2-pages-c.css";
 
 const description =
   "Estimate how many hours of repetitive work your team could hand off to automation and AI agents: pick a task, describe the effort, see the capacity you get back.";
@@ -25,22 +26,31 @@ export default function HoursCalculator() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      <header className="page-head">
-        <div className="wrap">
-          <ol className="crumbs" aria-label="Breadcrumb">
-            <li><Link href="/">Home</Link></li>
-            <li aria-current="page">Hours calculator</li>
-          </ol>
-          <h1 className="display">How much repetitive work could your team <span className="tone">hand off?</span></h1>
-          <p className="lead">Choose a task, describe the effort and see where automation could give your team capacity back. It takes about a minute.</p>
-        </div>
-      </header>
-      <section className="section" style={{ paddingTop: 56 }} aria-label="Calculator">
-        <div className="wrap">
-          <HoursCalc />
-        </div>
-      </section>
+      <NewHead />
+      <NewBody />
       <CtaBand title="Want the real number?" text="A one-week workflow mapping turns this estimate into a measured baseline and a fixed quote." topic="workflow-automation" />
     </>
+  );
+}
+
+/* New header and body, the industries-style redesign: a text hero, then the calculator on a quiet band. */
+function NewHead() {
+  return (
+    <HeroV2
+      crumbs={[{ href: "/", label: "Home" }, { label: "Hours calculator" }]}
+      title="How much repetitive work could your team hand off?"
+      intro="Choose a task, describe the effort and see where automation could give your team capacity back. It takes about a minute."
+      stats={[]}
+    />
+  );
+}
+
+function NewBody() {
+  return (
+    <section className="v2-s v2-s--mist" aria-label="Calculator">
+      <div className="wrap v2x-calc">
+        <HoursCalc />
+      </div>
+    </section>
   );
 }

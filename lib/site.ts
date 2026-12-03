@@ -38,10 +38,10 @@ export const site = {
       slug: "vivek-bhange",
       name: "Vivek Bhange",
       role: "Co-founder",
-      linkedin: "https://www.linkedin.com/in/viveksainathbhange/",
+      linkedin: "https://www.linkedin.com/in/vivek-bhange/",
       message:
         "We build software the way we'd want it built for us: a fixed scope, a demo every week, and code that's yours from day one. If it doesn't run reliably on a Monday morning, it isn't finished.",
-      socials: [{ kind: "linkedin", url: "https://www.linkedin.com/in/viveksainathbhange/" }],
+      socials: [{ kind: "linkedin", url: "https://www.linkedin.com/in/vivek-bhange/" }],
     },
   ] as { slug: string; name: string; role: string; linkedin: string; message: string; socials: { kind: "linkedin" | "x" | "github" | "instagram" | "email"; url: string }[] }[],
 };

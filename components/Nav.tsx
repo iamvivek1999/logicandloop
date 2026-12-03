@@ -52,7 +52,7 @@ type Panel = "logic" | "loop" | null;
 
 /**
  * Site navigation: three floating pills (brand · links · actions). The middle
- * pill reads as the brand line, "We write the Logic · you run the Loop": "We"
+ * pill reads as the brand line, "We write the Logic, you run the Loop": "We"
  * is the About page, "Logic" opens the services, "Loop" opens the products.
  * The bar slides away while you scroll down and returns on the first scroll
  * up; the search pill opens a search over every page.
@@ -118,7 +118,7 @@ export default function Nav() {
           <Link href="/about" className="snav__l snav__w" aria-current={current("/about") ? "page" : undefined}>We</Link>
           <i>write the</i>
           {word("logic", "Logic", path.startsWith("/services"))}
-          <i>· you run the</i>
+          <i>you run the</i>
           {word("loop", "Loop", path.startsWith("/products"))}
         </nav>
         <div className="snav__pill snav__end">

@@ -575,7 +575,7 @@ export const groupName = (g: GroupId) => groups.find((x) => x.id === g)!.name;
 const groupPhoto: Record<GroupId, PhotoName> = {
   build: "code-screen",
   ai: "analytics-dashboard",
-  automate: "network-cables",
+  automate: "workflow-automation",
   advise: "whiteboard-sketch",
   hiring: "computer-lab",
 };

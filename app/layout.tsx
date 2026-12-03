@@ -3,10 +3,15 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/funnel-display";
 import "@fontsource-variable/funnel-sans";
 import "@fontsource-variable/funnel-sans/wght-italic.css";
+import "@fontsource-variable/source-serif-4";
 import "./globals.css";
 import "./refresh.css";
 import "./nav.css";
 import "./system.css";
+import "./v2.css";
+import "./intro.css";
+import "./type.css";
+import "./glass.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Dock from "@/components/Dock";
@@ -14,6 +19,9 @@ import Consent from "@/components/Consent";
 import Motion from "@/components/Motion";
 import Analytics from "@/components/Analytics";
 import SmoothScroll from "@/components/fx/SmoothScroll";
+import Intro from "@/components/Intro";
+import Glass from "@/components/Glass";
+import { INTRO_SEEN } from "@/lib/intro";
 import { baseOpenGraph, NOTE_KEY, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -83,15 +91,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `try{localStorage.getItem("${NOTE_KEY}")&&document.documentElement.classList.add("note-off")}catch(e){}`,
           }}
         />
+        {/* Decides before first paint whether the intro plays (components/Intro.tsx). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var q=new URLSearchParams(location.search).get("intro");if(q==="1"||(q!=="0"&&!sessionStorage.getItem("${INTRO_SEEN}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("intro-on")}catch(e){}`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
         <a className="skip" href="#main">Skip to content</a>
         <Nav />
+        <Intro />
         <main id="main"><ViewTransition>{children}</ViewTransition></main>
         <Footer />
         <Dock />
+        <Glass />
         <Consent />
         <Analytics />
         <Motion />

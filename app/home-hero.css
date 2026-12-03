@@ -1,0 +1,43 @@
+/* Home hero (components/v2/HomeHero.tsx): team photo under a deep green wash. */
+
+/* The hero runs up under the floating nav instead of leaving a white strip. */
+main:has(> .hh:first-child) { padding-top: 0; }
+
+.hh { --hh-ink: #eef0eb; --hh-muted: #a9bdb5; position: relative; isolation: isolate; overflow: hidden;
+  min-height: max(100svh, 620px); display: grid; align-items: center;
+  padding: calc(84px + clamp(40px, 6vw, 84px)) 0 calc(var(--hh-mq, 84px) + clamp(32px, 5vw, 64px));
+  background: #0b2622; color: var(--hh-ink); }
+/* Rotating photos: each fades in over the last and settles from a slight zoom. */
+.hh__photos { position: absolute; inset: 0; z-index: -2; }
+.hh__bg { position: absolute; inset: 0; opacity: 0; transform: scale(1.06); transition: opacity 1.2s ease, transform 6s linear; }
+.hh__bg.is-on { opacity: 1; transform: scale(1); }
+.hh__bg img { object-fit: cover; }
+@media (prefers-reduced-motion: reduce) { .hh__bg { transition: none; transform: none; } }
+.hh::after { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(11, 38, 34, .96) 0%, rgba(11, 38, 34, .86) 45%, rgba(11, 38, 34, .45) 100%); }
+
+.hh__kicker { font: 600 .78rem var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--hh-muted); }
+.hh__h { margin-top: 18px; max-width: 13em; font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4rem); color: var(--hh-ink); }
+.hh__p { margin: 20px 0 30px; max-width: 34em; font-size: 1.12rem; line-height: 1.6; color: var(--hh-muted); }
+.hh__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.hh__alt { font: 500 .95rem var(--sans); color: var(--hh-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
+.hh__alt:hover { text-decoration-color: currentColor; }
+
+/* On a phone the wash covers the whole photo, so the text stays readable. */
+@media (max-width: 860px) {
+  .hh::after { background: linear-gradient(180deg, rgba(11, 38, 34, .9) 0%, rgba(11, 38, 34, .82) 100%); }
+}
+
+/* Moving services strip along the bottom edge, on darker glass over the photos. */
+.hh__mq { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; overflow: hidden; padding-block: 20px;
+  background: rgba(8, 26, 23, .55); border-top: 1px solid rgba(238, 240, 235, .12);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.hh__mq-track { display: flex; width: max-content; animation: hh-mq 48s linear infinite; }
+.hh__mq span { display: inline-flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap;
+  font: 420 clamp(1.3rem, 1rem + 1vw, 2rem) / 1.1 var(--v2-serif); font-size-adjust: from-font; letter-spacing: -0.01em; color: rgba(238, 240, 235, .92); }
+.hh__mq svg { width: 20px; height: 20px; opacity: .9; }
+.hh__mq:hover .hh__mq-track { animation-play-state: paused; }
+@keyframes hh-mq { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .hh__mq-track { animation: none; } }
+@media (max-width: 860px) { .hh { --hh-mq: 64px; } .hh__mq { padding-block: 14px; } }

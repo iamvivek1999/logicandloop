@@ -12,7 +12,7 @@ export type Industry = {
   short: string;
   h1: string;
   intro: string;
-  photo: "residential-tower" | "glass-atrium" | "computer-lab" | "young-team-walking" | "team-meeting";
+  photo: "real-estate-visit" | "clinic-reception" | "counselling-session" | "startup-team";
   pains: { h: string; p: string }[];
   flow: ChatLine[];
   wins: string[];
@@ -27,7 +27,7 @@ export const industries: Industry[] = [
     short: "Answer every enquiry within a minute and book more site visits.",
     h1: "Every property enquiry answered, every site visit booked.",
     intro: "Leads from portals, ads and your website arrive at all hours, and the first developer to reply usually gets the visit. We make sure that's you, then keep the follow-up and the paperwork moving behind it.",
-    photo: "residential-tower",
+    photo: "real-estate-visit",
     pains: [
       { h: "Leads go cold overnight", p: "Portal and ad enquiries land after hours and on weekends. By the time sales replies, the buyer has spoken to three other projects." },
       { h: "Sales time spent on tyre-kickers", p: "Your team answers the same price, floor plan and possession questions all day before they find the serious buyers." },
@@ -52,7 +52,7 @@ export const industries: Industry[] = [
     short: "Fill the diary without a bigger front desk.",
     h1: "A fuller diary, without a bigger front desk.",
     intro: "Patients message at night, ask the same treatment and price questions, and drop off when nobody answers. We answer them from your approved information, book consultations and send the reminders that cut no-shows.",
-    photo: "glass-atrium",
+    photo: "clinic-reception",
     pains: [
       { h: "Missed messages, missed bookings", p: "Instagram, WhatsApp and website enquiries pile up while the front desk handles patients in the clinic." },
       { h: "No-shows waste chair time", p: "Without reminders and easy rescheduling, a share of every day's consultations simply don't arrive." },
@@ -77,7 +77,7 @@ export const industries: Industry[] = [
     short: "Turn course enquiries into counselling calls.",
     h1: "Course enquiries, turned into counselling calls.",
     intro: "Admissions teams lose students in the gap between an enquiry and the first conversation. We close that gap: questions answered from your prospectus, counselling slots booked and every lead tracked to enrolment.",
-    photo: "computer-lab",
+    photo: "counselling-session",
     pains: [
       { h: "Peaks you can't staff for", p: "Admission season brings more enquiries than counsellors can answer, so the fastest competitor wins the student." },
       { h: "The same ten questions", p: "Fees, batches, eligibility and placements. Counsellors repeat them all day instead of counselling." },
@@ -102,7 +102,7 @@ export const industries: Industry[] = [
     short: "Ship the product and the operations behind it.",
     h1: "Ship the product, and the operations behind it.",
     intro: "Early teams need a product that works and a back office that doesn't eat the founders' week. We build the MVP on a fixed price and timeline, then automate the routine work around it.",
-    photo: "young-team-walking",
+    photo: "startup-team",
     pains: [
       { h: "Runway spent on rewrites", p: "A rushed first build becomes the thing you have to throw away right when users arrive." },
       { h: "Founders doing ops by hand", p: "Onboarding, invoices, reports and demo scheduling quietly take hours every week." },

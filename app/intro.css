@@ -1,0 +1,51 @@
+/* Page-load intro (components/Intro.tsx), on deep spruce. Hidden unless <html>
+   has .intro-on, which an inline script in the layout sets before first paint. */
+.intro { display: none; }
+html:is(.intro-on, .intro-tail) .intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; pointer-events: none; animation: intro-failsafe 0s 7s forwards; }
+.intro__bg { position: absolute; inset: 0; background: #0b2622; }
+.intro__row { position: relative; display: flex; align-items: center; gap: clamp(10px, 1.6vw, 22px); font: 420 min(4.4rem, 3.9vw) / 1 var(--v2-serif); font-size-adjust: from-font; color: #e6ece7; letter-spacing: -0.02em; }
+.intro__l, .intro__r, .intro__loop { width: 1.25em; height: 1.25em; flex: none; overflow: visible; }
+.intro__l path, .intro__r path, .intro__loop path { fill: none; stroke-width: 14; stroke-linejoin: round; }
+.intro__l path { stroke: #eef0eb; }
+.intro__r path { stroke: #f0ab16; }
+.intro__loop path { stroke: #eef0eb; stroke-width: 5.5; }
+.intro__line { position: relative; display: flex; align-items: baseline; gap: .26em; white-space: nowrap; }
+.intro__loop { position: absolute; left: 50%; top: 50%; margin: -.625em 0 0 -.625em; }
+
+/* Each word rises out of its own clip box; the box itself does the flying. */
+.intro__w { position: relative; display: inline-block; overflow: clip; overflow-clip-margin: .14em; padding-bottom: .14em; transform-origin: center; }
+.intro__t { position: relative; display: inline-block; }
+.intro__w--join { font-style: italic; color: #7f998f; font-size: .82em; }
+/* The underline draws in from the left once the word has landed. */
+.intro__u { position: absolute; left: 0; right: 0; bottom: -.1em; height: .05em; background: currentColor; transform-origin: left center; }
+/* The word's twin in the nav's own type, cross-faded in while it flies. */
+.intro__alt { position: absolute; inset: 0 0 .14em; display: grid; place-items: center; opacity: 0; font: 650 1em var(--sans); letter-spacing: -0.02em; white-space: nowrap; }
+.intro__w--join .intro__alt { font: italic 400 1em var(--serif); letter-spacing: 0; color: #a9bdb5; }
+
+/* Before the script takes over, show nothing but the background. */
+html.intro-on .intro__t { transform: translateY(150%); }
+html.intro-on .intro__u { transform: scaleX(0); }
+html.intro-on :is(.intro__l, .intro__r, .intro__loop) { opacity: 0; }
+
+/* The real nav waits underneath. When all the words have landed, the logo and
+   the button blur in from either side. */
+html.intro-on .snav__pill { opacity: 0; animation: intro-failsafe-show 0s 7s forwards; }
+/* The line pill comes up first, under the arriving words, with its own words
+   hidden until each one lands. */
+html.intro-on.intro-merge .snav__links { opacity: 1; animation: intro-pill-up .35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+html.intro-merge .snav__line > :not([data-landed]) { opacity: 0; }
+html.intro-out .snav__brand { animation: intro-from-left .65s cubic-bezier(0.22, 1, 0.36, 1) .08s both; }
+html.intro-out .snav__end { animation: intro-from-right .65s cubic-bezier(0.22, 1, 0.36, 1) .18s both; }
+@keyframes intro-pill-up { from { opacity: 0; scale: .96; } }
+@keyframes intro-from-left { from { opacity: 0; filter: blur(10px); translate: -24px 0; } }
+@keyframes intro-from-right { from { opacity: 0; filter: blur(10px); translate: 24px 0; } }
+@keyframes intro-failsafe { to { visibility: hidden; } }
+@keyframes intro-failsafe-show { to { opacity: 1; } }
+
+@media (max-width: 1120px) { .intro__row { font-size: 4.3vw; } }
+/* Phones: two lines, "We write the Logic" over "you run the Loop". */
+@media (max-width: 700px) {
+  .intro__row { font-size: 7vw; }
+  .intro__line { flex-wrap: wrap; justify-content: center; row-gap: .1em; max-width: 9.2em; }
+}
+

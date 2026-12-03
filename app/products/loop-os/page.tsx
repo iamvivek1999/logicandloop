@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { baseOpenGraph } from "@/lib/site";
-import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import LoopStage from "@/components/scenes/LoopStage";
 import Faq from "@/components/fx/Faq";
+import { ArrowButton, HeroV2 } from "@/components/v2/parts";
+import { CheckListV2, RowTable, SectionV2, StatsV2, StepsV2, type IconName } from "@/components/v2/kit";
 import "@/app/zen.css";
+import "@/app/v2-pages-c.css";
 
 const description =
   "Loop OS gives your team a crew of AI agents and the harness that runs them safely on your tools and data. Licensed per team, in our cloud or yours.";
@@ -76,102 +78,77 @@ export default function LoopOS() {
     offers: { "@type": "Offer", availability: "https://schema.org/PreOrder" },
   };
   return (
-    <div className="z">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
-      <section className="z-hero" aria-labelledby="los-h">
-        <div className="z-wrap">
-          <div className="zx-hero zx-hero--deep">
-            <div className="zx-hero__copy">
-              <ol className="crumbs" aria-label="Breadcrumb">
-                <li><Link href="/">Home</Link></li>
-                <li>Products</li>
-                <li aria-current="page">Loop OS</li>
-              </ol>
-              <p className="z-over">Loop OS · Early access</p>
-              <h1 id="los-h">Your own crew of AI agents, licensed.</h1>
-              <p className="zx-hero__p">Loop OS gives your team agents with real jobs, plus the harness that runs them safely on your tools and data. Licensed per team, in our cloud or yours.</p>
-              <div className="z-cta">
-                <Link className="z-btn z-btn--sun" href="/contact?topic=loop-os">Join early access</Link>
-                <a className="z-btn z-btn--glass" href="#licences">See licence options</a>
-              </div>
-              <p className="zx-hero__fine">Permissions and approvals · Full audit log · Your choice of model</p>
-            </div>
-            <div className="zx-hero__vis"><LoopStage /></div>
-          </div>
-        </div>
-      </section>
+      <NewHead />
+      <NewBody />
+    </>
+  );
+}
 
-      <section className="z-proof" aria-label="What Loop OS includes">
-        <div className="z-wrap">
-          <p className="z-over z-over--dark">What comes with it</p>
-          <dl className="z-stats">
-            {promises.map((x) => <div key={x.p}><dt>{x.n}{x.u && <small> {x.u}</small>}</dt><dd>{x.p}</dd></div>)}
-          </dl>
-        </div>
-      </section>
+/** The closing band. */
+function Closing() {
+  return <CtaBand title="Put a crew of agents to work." text="Tell us the three tasks your team repeats most. We'll show you how Loop OS would run them." topic="loop-os" />;
+}
 
-      <section className="z-sec" aria-labelledby="los-loop">
-        <div className="z-wrap">
-          <div className="z-head">
-            <p className="z-over z-over--dark">How an agent runs</p>
-            <h2 id="los-loop" className="z-h2">Every run follows the same safe loop.</h2>
-            <p className="z-sub">Not a blank chat box: a defined job, real connections, limits and a record of everything it does.</p>
-          </div>
-          <ol className="zx-flow">
-            {loop.map((f, n) => <li key={f.h}><span>0{n + 1}</span><b>{f.h}</b><p>{f.p}</p></li>)}
-          </ol>
-        </div>
-      </section>
+const harnessIcons: IconName[] = ["people", "automate", "globe", "shield", "doc", "spark"];
 
-      <section className="z-sec z-sec--soft" aria-labelledby="los-harness">
-        <div className="z-wrap">
-          <div className="z-head">
-            <p className="z-over z-over--dark">The harness</p>
-            <h2 id="los-harness" className="z-h2">The agents are the easy part. The harness is the product.</h2>
-            <p className="z-sub">Anyone can open a chat window. Loop OS is the layer that makes agents dependable at work.</p>
-          </div>
-          <div className="zx-feats">
-            {harness.map((f, n) => (
-              <article className="zx-feat" key={f.h}><i aria-hidden="true">0{n + 1}</i><h3>{f.h}</h3><p>{f.p}</p></article>
-            ))}
-          </div>
-        </div>
-      </section>
+/* New header and body, the industries-style redesign. */
+function NewHead() {
+  return (
+    <HeroV2
+      crumbs={[{ href: "/", label: "Home" }, { label: "Products" }, { label: "Loop OS" }]}
+      kicker="Loop OS: early access"
+      title="Your own crew of AI agents, licensed."
+      intro="Loop OS gives your team agents with real jobs, plus the harness that runs them safely on your tools and data. Licensed per team, in our cloud or yours."
+      cta="Join early access"
+      ctaHref="/contact?topic=loop-os"
+      secondary={{ href: "#licences", label: "See licence options" }}
+      image={{ cover: "loop-os" }}
+      stats={[]}
+      footnote={<p className="v2x-fine">Permissions and approvals, a full audit log, and your choice of model.</p>}
+    />
+  );
+}
 
-      <section className="z-sec" id="licences" aria-labelledby="los-lic">
-        <div className="z-wrap">
-          <div className="z-head">
-            <p className="z-over z-over--dark">Licences</p>
-            <h2 id="los-lic" className="z-h2">Three ways to license it.</h2>
-            <p className="z-sub">Pricing is set per team during early access. Tell us your team size and tools and we&apos;ll send a quote.</p>
-          </div>
-          <div className="zp-tiers zx-tiers3">
-            {plans.map((p) => (
-              <article key={p.name} className={`zp-tier${p.mark ? " is-pop" : ""}`}>
-                {p.mark && <span className="zp-tier__pop">Recommended</span>}
-                <h3>{p.name}</h3>
-                <p className="zp-for">{p.who}</p>
-                <p className="zp-price">Quote per team<small>{p.name === "Self-hosted" ? "annual licence with updates" : "during early access"}</small></p>
-                <ul>{p.items.map((i) => <li key={i}>{i}</li>)}</ul>
-                <Link className={`z-btn ${p.mark ? "z-btn--sun" : "z-btn--line"}`} href="/contact?topic=loop-os">{p.cta}</Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+function NewBody() {
+  return (
+    <>
+      <SectionV2 tone="mist" tight kicker="What comes with it" align="left">
+        <StatsV2 items={promises.map((x) => ({ n: x.u ? `${x.n} ${x.u}` : x.n, p: x.p }))} />
+      </SectionV2>
 
-      <section className="z-sec z-sec--soft" aria-labelledby="los-faq">
-        <div className="z-wrap z-faq">
-          <div className="z-head">
-            <p className="z-over z-over--dark">FAQ</p>
-            <h2 id="los-faq" className="z-h2">Questions.</h2>
-            <Link href="/faq" className="z-link">View all FAQs →</Link>
-          </div>
-          <Faq items={faqs} />
+      <SectionV2 id="los-loop" tone="night" kicker="How an agent runs" title="Every run follows the same safe loop." intro="Not a blank chat box: a defined job, real connections, limits and a record of everything it does." align="left">
+        <div className="v2x-duo">
+          <StepsV2 steps={loop} />
+          <div className="v2x-stage"><LoopStage /></div>
         </div>
-      </section>
+      </SectionV2>
 
-      <CtaBand title="Put a crew of agents to work." text="Tell us the three tasks your team repeats most. We'll show you how Loop OS would run them." topic="loop-os" />
-    </div>
+      <SectionV2 id="los-harness" kicker="The harness" title="The agents are the easy part. The harness is the product." intro="Anyone can open a chat window. Loop OS is the layer that makes agents dependable at work.">
+        <RowTable rows={harness.map((f, n) => ({ icon: harnessIcons[n], name: f.h, text: f.p }))} />
+      </SectionV2>
+
+      <SectionV2 id="licences" tone="sage" kicker="Licences" title="Three ways to license it." intro="Pricing is set per team during early access. Tell us your team size and tools and we'll send a quote.">
+        <div className="v2x-plans">
+          {plans.map((p) => (
+            <article key={p.name} className={`v2x-plan${p.mark ? " is-mark" : ""}`}>
+              {p.mark && <span className="v2x-plan__tag">Recommended</span>}
+              <h3 className="v2-serif">{p.name}</h3>
+              <p className="v2x-plan__for">{p.who}</p>
+              <p className="v2x-plan__price v2-serif">Quote per team<small>{p.name === "Self-hosted" ? "annual licence with updates" : "during early access"}</small></p>
+              <CheckListV2 items={p.items} />
+              <div className="v2x-plan__go"><ArrowButton href="/contact?topic=loop-os">{p.cta}</ArrowButton></div>
+            </article>
+          ))}
+        </div>
+      </SectionV2>
+
+      <SectionV2 id="los-faq" tone="mist" kicker="FAQ" title="Questions." action={{ href: "/faq", label: "View all FAQs" }}>
+        <div className="v2-faq"><Faq items={faqs} /></div>
+      </SectionV2>
+
+      <Closing />
+    </>
   );
 }

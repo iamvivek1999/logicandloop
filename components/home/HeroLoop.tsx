@@ -13,11 +13,11 @@ const ext = bookingReady ? { target: "_blank", rel: "noopener" } : {};
 const slides = [
   { img: "city-window", tab: "Software engineering", sub: "Web, mobile and the backend underneath", h: ["We write the logic.", "Your business runs the loop."], p: "A technology services company for software engineering, AI and automation. We design, build and run the systems your operations depend on.", href: "/services/web-apps-saas" },
   { img: "team-whiteboard", tab: "AI agents & data", sub: "Agents that answer, read and act", h: ["AI agents that work.", "With a person in the loop."], p: "Agents on WhatsApp, documents and your tools, answering only from what you approve, with an audit trail for every action.", href: "/services/ai-agents-chatbots" },
-  { img: "network-cables", tab: "Automation & integration", sub: "Tools that update each other", h: ["Connect your tools.", "Let the routine run itself."], p: "CRM, ERP, payments and messaging wired together, so the work between your systems stops landing on your team.", href: "/services/workflow-automation" },
+  { img: "workflow-automation", tab: "Automation & integration", sub: "Tools that update each other", h: ["Connect your tools.", "Let the routine run itself."], p: "CRM, ERP, payments and messaging wired together, so the work between your systems stops landing on your team.", href: "/services/workflow-automation" },
 ] as const;
 const MS = 7000;
 // Background photos rotate on their own, faster than the headline slides.
-const photos = ["city-window", "team-whiteboard", "pair-coding", "network-cables", "team-laptops", "analytics-dashboard", "whiteboard-sketch", "young-team-walking"] as const;
+const photos = ["city-window", "team-whiteboard", "pair-coding", "workflow-automation", "team-laptops", "analytics-dashboard", "whiteboard-sketch", "young-team-walking"] as const;
 const PHOTO_MS = 2000;
 
 /** Home hero: deep spruce, photo slides behind a duotone wash, and the mark with a light trailing around its loop. */

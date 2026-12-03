@@ -4,6 +4,9 @@ import Faq from "@/components/fx/Faq";
 import CtaBand from "@/components/CtaBand";
 import { faqs } from "@/lib/faqs";
 import { baseOpenGraph, site } from "@/lib/site";
+import { HeroV2 } from "@/components/v2/parts";
+import { SectionV2 } from "@/components/v2/kit";
+import "@/app/v2-pages-c.css";
 
 const description =
   "Answers to what people ask before the first call with Logic & Loop: cost, timelines, ownership of code and accounts, delivery, AI agent safety and Minute One.";
@@ -33,23 +36,30 @@ export default function FaqPage() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="page-head">
-        <div className="wrap">
-          <ol className="crumbs" aria-label="Breadcrumb">
-            <li><Link href="/">Home</Link></li>
-            <li aria-current="page">FAQ</li>
-          </ol>
-          <h1 id="faq-h" className="display">Questions people ask <span className="tone">before the first call.</span></h1>
-          <p className="lead">Anything else, ask on WhatsApp or the <Link className="link-draw" href="/contact">contact form</Link>. A person replies {site.replyPromise}.</p>
-        </div>
-      </header>
-      <section className="section" style={{ paddingTop: 56 }} aria-label="Answers">
-        <div className="wrap faq-page">
-          <Faq items={faqs} />
-          <p className="products-bridge">Want the detail on cost? <Link className="link-draw" href="/pricing">See how we price</Link></p>
-        </div>
-      </section>
+      <NewHead />
+      <NewBody />
       <CtaBand />
     </>
+  );
+}
+
+/* New header and body, the industries-style redesign: a text hero, then the answers in the new type. */
+function NewHead() {
+  return (
+    <HeroV2
+      crumbs={[{ href: "/", label: "Home" }, { label: "FAQ" }]}
+      title="Questions people ask before the first call."
+      intro={<>Anything else, ask on WhatsApp or the <Link href="/contact">contact form</Link>. A person replies {site.replyPromise}.</>}
+      stats={[]}
+    />
+  );
+}
+
+function NewBody() {
+  return (
+    <SectionV2 id="answers" tone="mist" title="Answers">
+      <div className="v2-faq"><Faq items={faqs} /></div>
+      <p className="v2x-bridge">Want the detail on cost? <Link href="/pricing">See how we price</Link></p>
+    </SectionV2>
   );
 }

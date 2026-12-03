@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaBand from "@/components/CtaBand";
-import Photo, { Cover, hasCover } from "@/components/Photo";
+import { hasCover } from "@/components/Photo";
 import Faq from "@/components/fx/Faq";
-import { Check } from "@/components/Icons";
 import { industries, industryBySlug } from "@/lib/industries";
 import { serviceBySlug } from "@/lib/services";
 import { baseOpenGraph, site } from "@/lib/site";
+import { ArrowButton, CtaSlim, HeroV2 } from "@/components/v2/parts";
+import { CheckListV2, RowTable, SectionV2, SplitV2, StepsV2 } from "@/components/v2/kit";
+import type { Industry } from "@/lib/industries";
 
 export const dynamicParams = false;
 
@@ -25,7 +26,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function IndustryPage({ params }: { params: Promise<{ slug: string }> }) {
   const ind = industryBySlug((await params).slug);
   if (!ind) notFound();
-  const related = ind.services.map(serviceBySlug).filter((s) => s !== undefined);
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -45,78 +45,62 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <header className="page-head">
-        <div className="wrap page-head__grid">
-          <div>
-            <ol className="crumbs" aria-label="Breadcrumb">
-              <li><Link href="/">Home</Link></li>
-              <li><Link href="/industries">Industries</Link></li>
-              <li aria-current="page">{ind.name}</li>
-            </ol>
-            <p className="kicker">{ind.name}</p>
-            <h1 className="display" style={{ marginTop: 18 }}>{ind.h1}</h1>
-            <p className="lead">{ind.intro}</p>
-          </div>
-          {hasCover(ind.slug)
-            ? <Cover id={ind.slug} className="page-head__img" priority sizes="(max-width: 860px) 100vw, 42vw" />
-            : <Photo name={ind.photo} className="page-head__img" priority sizes="(max-width: 860px) 100vw, 42vw" alt="" />}
-        </div>
-      </header>
-
-      <section className="section" aria-labelledby="pain-h">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <p className="kicker">Where time goes</p>
-              <h2 id="pain-h" className="h2">The routine work that costs you the most.</h2>
-            </div>
-          </div>
-          <ol className="ind-pains">
-            {ind.pains.map((p, n) => (
-              <li key={p.h}><span>0{n + 1}</span><h3>{p.h}</h3><p>{p.p}</p></li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section ind-flow-band" aria-labelledby="flow-h">
-        <div className="wrap ind-flow">
-          <div>
-            <p className="kicker">How it runs with Minute One</p>
-            <h2 id="flow-h" className="h2">From first message to a booked next step.</h2>
-            <ul className="deliver">
-              {ind.wins.map((w) => <li key={w}><Check />{w}</li>)}
-            </ul>
-            <Link className="btn btn--primary" href="/products/minute-one">See Minute One</Link>
-          </div>
-          <div className="ind-chat" aria-label="Sample conversation">
-            <p className="ind-chat__head"><b>Sample conversation</b><small>Fictional business</small></p>
-            {ind.flow.map((l, n) => <p key={n} className={`ind-chat__m ind-chat__m--${l.k}`}>{l.t}</p>)}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="svc-h">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <p className="kicker">What usually follows</p>
-              <h2 id="svc-h" className="h2">Services teams like yours add next.</h2>
-            </div>
-          </div>
-          <div className="ind-svcs">
-            {related.map((s) => (
-              <Link key={s.slug} href={`/services/${s.slug}`} className="ind-svc">
-                <b>{s.name}</b><span>{s.short}</span><small>{s.timeline}</small>
-              </Link>
-            ))}
-          </div>
-          <h2 className="sub-h" style={{ marginTop: 56 }}>Questions</h2>
-          <Faq items={ind.faqs} />
-        </div>
-      </section>
-
+      <NewHead ind={ind} />
+      <NewBody ind={ind} />
       <CtaBand title={`Let's look at your ${ind.slug === "startups" ? "roadmap" : "enquiries"}.`} text="A 30-minute call tells you what we'd automate or build first, what it would take and roughly what it would cost." />
+    </>
+  );
+}
+
+const relatedOf = (ind: Industry) => ind.services.map(serviceBySlug).filter((s) => s !== undefined);
+
+function Chat({ ind }: { ind: Industry }) {
+  return (
+    <div className="ind-chat" aria-label="Sample conversation">
+      <p className="ind-chat__head"><b>Sample conversation</b><small>Fictional business</small></p>
+      {ind.flow.map((l, n) => <p key={n} className={`ind-chat__m ind-chat__m--${l.k}`}>{l.t}</p>)}
+    </div>
+  );
+}
+
+/* New header and body, the industries-style redesign. */
+function NewHead({ ind }: { ind: Industry }) {
+  return (
+    <HeroV2
+      crumbs={[{ href: "/industries", label: "Industries" }, { label: ind.name }]}
+      title={ind.h1}
+      intro={ind.intro}
+      cta="Tell us your business problem"
+      ctaHref="/contact"
+      image={hasCover(ind.slug) ? { cover: ind.slug } : { photo: ind.photo }}
+    />
+  );
+}
+
+function NewBody({ ind }: { ind: Industry }) {
+  const related = relatedOf(ind);
+  return (
+    <>
+      <SectionV2 id="pains" kicker="Where time goes" title="The routine work that costs you the most.">
+        <StepsV2 steps={ind.pains} />
+      </SectionV2>
+
+      <SectionV2 tone="sage" id="flow">
+        <SplitV2 kicker="How it runs with Minute One" title="From first message to a booked next step." media={<Chat ind={ind} />}>
+          <CheckListV2 items={ind.wins} />
+          <ArrowButton href="/products/minute-one">See Minute One</ArrowButton>
+        </SplitV2>
+      </SectionV2>
+
+      <CtaSlim title="Bring the lead sheet, or just the gut feeling." text="Some teams know exactly where enquiries drop. Others only sense that something leaks. Either is enough for a first call." />
+
+      <SectionV2 id="next" kicker="What usually follows" title="Services teams like yours add next.">
+        <RowTable rows={related.map((s) => ({ href: `/services/${s.slug}`, name: s.name, text: s.short, chips: [s.timeline] }))} />
+      </SectionV2>
+
+      <SectionV2 id="faq" tone="mist" title="Questions">
+        <div className="v2-faq"><Faq items={ind.faqs} /></div>
+      </SectionV2>
     </>
   );
 }

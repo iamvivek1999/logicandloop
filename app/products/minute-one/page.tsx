@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import CtaBand from "@/components/CtaBand";
 import { baseOpenGraph, whatsappHref } from "@/lib/site";
 import Faq from "@/components/fx/Faq";
-import Photo from "@/components/Photo";
 import { industries } from "@/lib/industries";
+import MinuteStory from "@/components/v2/MinuteStory";
+import { ArrowButton, HeroV2 } from "@/components/v2/parts";
+import { CheckListV2, PhotoCards, SectionV2, SplitV2, StatsV2, StepsV2 } from "@/components/v2/kit";
 import "@/app/zen.css";
+import "@/app/v2-pages-c.css";
 
 const description =
   "Minute One replies to new enquiries on WhatsApp within a minute, answers routine questions, qualifies leads and books the next step for growing teams.";
@@ -57,157 +59,165 @@ export default function MinuteOne() {
     offers: { "@type": "Offer", availability: "https://schema.org/PreOrder" },
   };
   return (
-    <div className="z">
+    <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
-      <section className="z-hero" aria-labelledby="m1-h">
-        <div className="z-wrap">
-          <div className="zx-hero zx-hero--photo">
-            <Photo name="city-window" className="zx-hero__img" priority sizes="100vw" alt="" />
-            <div className="zx-hero__copy">
-              <ol className="crumbs" aria-label="Breadcrumb">
-                <li><Link href="/">Home</Link></li>
-                <li>Products</li>
-                <li aria-current="page">Minute One</li>
-              </ol>
-              <p className="z-over">Minute One · WhatsApp lead response</p>
-              <h1 id="m1-h">New enquiries answered within a minute.</h1>
-              <p className="zx-hero__p">Leads go cold while they wait for a reply. Minute One answers on WhatsApp within a minute, handles routine questions, qualifies the lead and books the next step: a site visit, consultation, counselling call, product demo or discovery call.</p>
-              <div className="z-cta">
-                <Link className="z-btn z-btn--sun" href="/contact?topic=minute-one">Get a free lead-response audit</Link>
-                <a className="z-btn z-btn--glass" href={whatsappHref("Hi, I'd like to see a Minute One demo.")} target="_blank" rel="noopener">See a live demo on WhatsApp</a>
-              </div>
-              <p className="zx-hero__fine">Free audit · 60-day pilot · Pay only if qualified next steps go up</p>
-            </div>
-            <div className="zx-hero__vis">
-            <div className="phone" aria-label="Example conversation with Minute One">
-              <div className="phone__status" aria-hidden="true">
-                <span>11:15</span>
-                <span className="status__icons"><i className="status__alarm" /><i className="status__signal" /><i className="status__wifi" /><b>85%</b></span>
-              </div>
-              <div className="phone__bar">
-                <span className="phone__back" aria-hidden="true">‹</span>
-                <div className="phone__av">M1</div>
-                <div className="phone__identity"><strong>Logic &amp; Loop</strong><small>online</small></div>
-                <div className="phone__tools" aria-hidden="true"><span className="phone__call" /><span className="phone__clip" /><span className="phone__menu"><i /><i /><i /></span></div>
-              </div>
-              <div className="chat">
-                <div className="chat__date">TODAY</div>
-                <div className="msg msg--in" style={{ "--d": 0 } as React.CSSProperties}>Hi! 👋<span className="msg__meta">5:09 pm</span></div>
-                <div className="msg msg--in" style={{ "--d": 1 } as React.CSSProperties}>I saw your message and need some help.<span className="msg__meta">5:09 pm</span></div>
-                <div className="msg msg--in" style={{ "--d": 2 } as React.CSSProperties}>Can someone answer a few questions?<span className="msg__meta">5:10 pm</span></div>
-                <div className="msg msg--out" style={{ "--d": 3 } as React.CSSProperties}>Of course! What are you looking for today?<span className="msg__meta">5:10 pm <b className="msg__ticks">✓✓</b></span></div>
-                <div className="msg msg--in" style={{ "--d": 4 } as React.CSSProperties}>I would like to book a consultation.<span className="msg__meta">5:15 pm</span></div>
-                <div className="msg msg--out" style={{ "--d": 5 } as React.CSSProperties}>Happy to help. Thursday at 4 pm or Friday at 11 am?<span className="msg__meta">5:15 pm <b className="msg__ticks">✓✓</b></span></div>
-                <div className="msg msg--in" style={{ "--d": 6 } as React.CSSProperties}>Thursday works.<span className="msg__meta">5:16 pm</span></div>
-                <div className="msg msg--out" style={{ "--d": 7 } as React.CSSProperties}>Great, I have reserved that slot for you.<span className="msg__meta">5:16 pm <b className="msg__ticks">✓✓</b></span></div>
-                <div className="msg msg--in" style={{ "--d": 8 } as React.CSSProperties}>Thank you!<span className="msg__meta">5:17 pm</span></div>
-                <div className="msg msg--sys" style={{ "--d": 9 } as React.CSSProperties}>Consultation booked · Team alerted</div>
-              </div>
-              <div className="phone__composer" aria-hidden="true"><span className="composer__smile">☺</span><span className="composer__placeholder">Type a message</span><span className="composer__clip" /><span className="composer__camera" /><span className="composer__mic">●</span></div>
-              <div className="phone__nav" aria-hidden="true"><span className="nav__back" /><span className="nav__home" /><span className="nav__recent" /></div>
-            </div>
-              <small>Sample conversation; the questions and next step adapt to your business.</small>
-            </div>
-          </div>
-        </div>
-      </section>
+      <NewHead />
+      <NewBody />
+    </>
+  );
+}
 
-      <section className="z-proof" aria-label="What Minute One commits to">
-        <div className="z-wrap">
-          <p className="z-over z-over--dark">What you can hold us to</p>
-          <dl className="z-stats">
-            {promises.map((x) => <div key={x.p}><dt>{x.n}{x.u && <small> {x.u}</small>}</dt><dd>{x.p}</dd></div>)}
-          </dl>
-        </div>
-      </section>
+/** The closing band. */
+function Closing() {
+  return <CtaBand title="See what your leads are waiting for." text="Send us last month's lead export. We'll show you your real first-response time and how many prospects went cold, free." topic="minute-one" />;
+}
 
-      <section className="z-sec" aria-labelledby="m1-flow">
-        <div className="z-wrap">
-          <div className="z-head">
-            <p className="z-over z-over--dark">How it works</p>
-            <h2 id="m1-flow" className="z-h2">From first message to a booked next step.</h2>
-            <p className="z-sub">Everything between a lead arriving and the next useful conversation with your team.</p>
-          </div>
-          <ol className="zx-flow">
-            {flow.map((f, n) => <li key={f.h}><span>0{n + 1}</span><b>{f.h}</b><p>{f.p}</p></li>)}
-          </ol>
-        </div>
-      </section>
-
-      <section className="z-sec z-sec--soft" aria-labelledby="m1-does">
-        <div className="z-wrap">
-          <div className="z-head">
-            <p className="z-over z-over--dark">What Minute One does</p>
-            <h2 id="m1-does" className="z-h2">Fast, accurate and on your terms.</h2>
-          </div>
-          <div className="zx-feats">
-            {features.map((f, n) => (
-              <article className="zx-feat" key={f.h}><i aria-hidden="true">0{n + 1}</i><h3>{f.h}</h3><p>{f.p}</p></article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="z-sec" aria-labelledby="m1-for">
-        <div className="z-wrap">
-          <div className="z-head z-head--row">
-            <div>
-              <p className="z-over z-over--dark">Built for</p>
-              <h2 id="m1-for" className="z-h2">Teams where every enquiry is worth a lot.</h2>
-            </div>
-            <Link href="/industries" className="z-link">All industries →</Link>
-          </div>
-          <div className="z-inds">
-            {industries.map((i) => (
-              <Link key={i.slug} href={`/industries/${i.slug}`} className="z-ind">
-                <Photo name={i.photo} className="z-ind__img" sizes="(max-width: 900px) 50vw, 25vw" alt="" />
-                <b>{i.name}</b><span>{i.short}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="z-sec z-sec--soft" aria-labelledby="m1-pilot">
-        <div className="z-wrap zx-offer">
-          <div className="z-head" style={{ margin: 0 }}>
-            <p className="z-over z-over--dark">Founding pilot</p>
-            <h2 id="m1-pilot" className="z-h2">60 days, and you pay only if qualified next steps go up.</h2>
-            <ol className="zx-steps">
-              <li><span>01</span><div><b>Free lead-response audit</b><p>We measure your real first-response time and agree the conversion that matters: visits, consultations, calls or demos.</p></div></li>
-              <li><span>02</span><div><b>60-day pilot</b><p>Minute One runs on your WhatsApp with no setup fee and no monthly fee.</p></div></li>
-              <li><span>03</span><div><b>Day-60 report</b><p>Results against the baseline. If qualified next steps did not go up, you owe nothing.</p></div></li>
-            </ol>
-          </div>
-          <article className="zp-tier is-pop">
-            <span className="zp-tier__pop">Founding pilots open</span>
-            <h3>Minute One pilot</h3>
-            <p className="zp-for">For teams that depend on fast lead response.</p>
-            <p className="zp-price">Pay on results<small>no setup fee · no monthly fee for 60 days</small></p>
-            <ul>
-              <li>Replies on WhatsApp within a minute</li>
-              <li>Answers from your approved information</li>
-              <li>Qualifies leads and books the next step</li>
-              <li>Hot leads handed to your team with context</li>
-              <li>Logged in your existing CRM</li>
-            </ul>
-            <Link className="z-btn z-btn--sun" href="/contact?topic=minute-one">Apply for a pilot slot</Link>
-          </article>
-        </div>
-      </section>
-
-      <section className="z-sec" aria-labelledby="m1-faq">
-        <div className="z-wrap z-faq">
-          <div className="z-head">
-            <p className="z-over z-over--dark">FAQ</p>
-            <h2 id="m1-faq" className="z-h2">Questions teams ask.</h2>
-            <Link href="/faq" className="z-link">View all FAQs →</Link>
-          </div>
-          <Faq items={faqs} />
-        </div>
-      </section>
-
-      <CtaBand title="See what your leads are waiting for." text="Send us last month's lead export. We'll show you your real first-response time and how many prospects went cold, free." topic="minute-one" />
+/** The animated WhatsApp conversation shown beside what Minute One does. */
+function WhatsAppPhone() {
+  return (
+    <div className="phone" aria-label="Example conversation with Minute One">
+      <div className="phone__status" aria-hidden="true">
+        <span>11:15</span>
+        <span className="status__icons"><i className="status__alarm" /><i className="status__signal" /><i className="status__wifi" /><b>85%</b></span>
+      </div>
+      <div className="phone__bar">
+        <span className="phone__back" aria-hidden="true">‹</span>
+        <div className="phone__av">M1</div>
+        <div className="phone__identity"><strong>Logic &amp; Loop</strong><small>online</small></div>
+        <div className="phone__tools" aria-hidden="true"><span className="phone__call" /><span className="phone__clip" /><span className="phone__menu"><i /><i /><i /></span></div>
+      </div>
+      <div className="chat">
+        <div className="chat__date">TODAY</div>
+        <div className="msg msg--in" style={{ "--d": 0 } as React.CSSProperties}>Hi! 👋<span className="msg__meta">5:09 pm</span></div>
+        <div className="msg msg--in" style={{ "--d": 1 } as React.CSSProperties}>I saw your message and need some help.<span className="msg__meta">5:09 pm</span></div>
+        <div className="msg msg--in" style={{ "--d": 2 } as React.CSSProperties}>Can someone answer a few questions?<span className="msg__meta">5:10 pm</span></div>
+        <div className="msg msg--out" style={{ "--d": 3 } as React.CSSProperties}>Of course! What are you looking for today?<span className="msg__meta">5:10 pm <b className="msg__ticks">✓✓</b></span></div>
+        <div className="msg msg--in" style={{ "--d": 4 } as React.CSSProperties}>I would like to book a consultation.<span className="msg__meta">5:15 pm</span></div>
+        <div className="msg msg--out" style={{ "--d": 5 } as React.CSSProperties}>Happy to help. Thursday at 4 pm or Friday at 11 am?<span className="msg__meta">5:15 pm <b className="msg__ticks">✓✓</b></span></div>
+        <div className="msg msg--in" style={{ "--d": 6 } as React.CSSProperties}>Thursday works.<span className="msg__meta">5:16 pm</span></div>
+        <div className="msg msg--out" style={{ "--d": 7 } as React.CSSProperties}>Great, I have reserved that slot for you.<span className="msg__meta">5:16 pm <b className="msg__ticks">✓✓</b></span></div>
+        <div className="msg msg--in" style={{ "--d": 8 } as React.CSSProperties}>Thank you!<span className="msg__meta">5:17 pm</span></div>
+        <div className="msg msg--sys" style={{ "--d": 9 } as React.CSSProperties}>Consultation booked · Team alerted</div>
+      </div>
+      <div className="phone__composer" aria-hidden="true"><span className="composer__smile">☺</span><span className="composer__placeholder">Type a message</span><span className="composer__clip" /><span className="composer__camera" /><span className="composer__mic">●</span></div>
+      <div className="phone__nav" aria-hidden="true"><span className="nav__back" /><span className="nav__home" /><span className="nav__recent" /></div>
     </div>
+  );
+}
+
+const pilotSteps = [
+  { h: "Free lead-response audit", p: "We measure your real first-response time and agree the conversion that matters: visits, consultations, calls or demos." },
+  { h: "60-day pilot", p: "Minute One runs on your WhatsApp with no setup fee and no monthly fee." },
+  { h: "Day-60 report", p: "Results against the baseline. If qualified next steps did not go up, you owe nothing." },
+];
+
+const pilotIncludes = [
+  "Replies on WhatsApp within a minute",
+  "Answers from your approved information",
+  "Qualifies leads and books the next step",
+  "Hot leads handed to your team with context",
+  "Logged in your existing CRM",
+];
+
+/* New header and body, the industries-style redesign. */
+function NewHead() {
+  return (
+    <HeroV2
+      crumbs={[{ href: "/", label: "Home" }, { label: "Products" }, { label: "Minute One" }]}
+      kicker="Minute One: WhatsApp lead response"
+      title="New enquiries answered within a minute."
+      intro="Leads go cold while they wait for a reply. Minute One answers on WhatsApp within a minute, handles routine questions, qualifies the lead and books the next step: a site visit, consultation, counselling call, product demo or discovery call."
+      cta="Get a free lead-response audit"
+      ctaHref="/contact?topic=minute-one"
+      secondary={{ href: whatsappHref("Hi, I'd like to see a Minute One demo."), label: "See a live demo on WhatsApp", external: true }}
+      image={{ cover: "minute-one" }}
+      stats={[]}
+      footnote={<p className="v2x-fine">A free audit and a 60-day pilot. You pay only if qualified next steps go up.</p>}
+    />
+  );
+}
+
+function NewBody() {
+  return (
+    <>
+      <NewPromises />
+
+      <MinuteStory />
+
+      <SectionV2 id="m1-flow" tone="sage" kicker="How it works" title="From first message to a booked next step." intro="Everything between a lead arriving and the next useful conversation with your team.">
+        <StepsV2 steps={flow} />
+      </SectionV2>
+
+      <NewDoes />
+      <NewFor />
+      <NewPilot />
+      <NewFaq />
+
+      <Closing />
+    </>
+  );
+}
+
+function NewPromises() {
+  return (
+    <SectionV2 tone="mist" tight kicker="What you can hold us to" align="left">
+      <StatsV2 items={promises.map((x) => ({ n: x.u ? `${x.n} ${x.u}` : x.n, p: x.p }))} />
+    </SectionV2>
+  );
+}
+
+/** What Minute One does: the checklist beside the animated WhatsApp chat. */
+function NewDoes() {
+  return (
+    <SectionV2 id="m1-does">
+      <SplitV2
+        kicker="What Minute One does"
+        title="Fast, accurate and on your terms."
+        media={
+          <div className="v2x-phone">
+            <WhatsAppPhone />
+            <small className="v2x-cap">Sample conversation; the questions and next step adapt to your business.</small>
+          </div>
+        }
+      >
+        <CheckListV2 items={features.map((f) => <span key={f.h}><b>{f.h}.</b> {f.p}</span>)} />
+      </SplitV2>
+    </SectionV2>
+  );
+}
+
+function NewFor() {
+  return (
+    <SectionV2 id="m1-for" tone="mist" kicker="Built for" title="Teams where every enquiry is worth a lot." action={{ href: "/industries", label: "All industries" }}>
+      <PhotoCards items={industries.map((i) => ({ href: `/industries/${i.slug}`, title: i.name, text: i.short, photo: i.photo }))} />
+    </SectionV2>
+  );
+}
+
+function NewPilot() {
+  return (
+    <SectionV2 id="m1-pilot" tone="night" kicker="Founding pilot" title="60 days, and you pay only if qualified next steps go up." align="left">
+      <StepsV2 steps={pilotSteps} />
+      <div className="v2x-offer">
+        <div>
+          <span className="v2x-offer__tag">Founding pilots open</span>
+          <h3 className="v2-serif">Minute One pilot</h3>
+          <p className="v2x-offer__for">For teams that depend on fast lead response.</p>
+          <p className="v2x-offer__price v2-serif">Pay on results<small>No setup fee, and no monthly fee for 60 days</small></p>
+        </div>
+        <div>
+          <CheckListV2 items={pilotIncludes} />
+          <div className="v2x-offer__go"><ArrowButton href="/contact?topic=minute-one" tone="light">Apply for a pilot slot</ArrowButton></div>
+        </div>
+      </div>
+    </SectionV2>
+  );
+}
+
+function NewFaq() {
+  return (
+    <SectionV2 id="m1-faq" tone="mist" kicker="FAQ" title="Questions teams ask." action={{ href: "/faq", label: "View all FAQs" }}>
+      <div className="v2-faq"><Faq items={faqs} /></div>
+    </SectionV2>
   );
 }

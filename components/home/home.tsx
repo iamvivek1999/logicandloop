@@ -97,7 +97,7 @@ export function Offers() {
   );
 }
 
-const groupPhoto: Partial<Record<string, PhotoName>> = { build: "team-laptops", ai: "analytics-dashboard", automate: "network-cables", advise: "team-whiteboard" };
+const groupPhoto: Partial<Record<string, PhotoName>> = { build: "team-laptops", ai: "analytics-dashboard", automate: "workflow-automation", advise: "team-whiteboard" };
 
 /** Daylight-style photo cards, one per practice (talent assessment lives on its own pages). */
 export function Services() {

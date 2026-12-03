@@ -1,30 +1,36 @@
 # Photos on the site
 
-All photos are from Unsplash under the Unsplash License: free for commercial use, no permission or attribution needed (https://unsplash.com/license). They are stock photos, not photos of our team or clients, so never caption them as such. Replace them with real team, office and client photos as those become available.
+Most photos are from **Envato Elements**, licensed to the project "Logic & Loop website" (Envato Elements licence: commercial use allowed for that registered project; a new project needs a new registration). The originals are in `logic-and-loop/brand/envato/photos/`. The rest are from Unsplash under the Unsplash License (free for commercial use, no attribution needed: https://unsplash.com/license).
 
-Files live in `public/images/` as WebP (max 1600 px). Alt text and sizes are in `components/Photo.tsx`.
+They are stock photos, not photos of our team or clients, so never caption them as such. Replace them with real team, office and client photos as those become available.
 
-| File | Unsplash photo | Used on |
+Files live in `public/images/` as WebP (max 1600 px on the long side, quality 80). Alt text and sizes are in `components/Photo.tsx`. To replace one, save the new original in the brand folder under the same name, convert it the same way, and update its size and alt text in `Photo.tsx`.
+
+| File | Source | Used on |
 |---|---|---|
-| sea-link.webp | photo-1569758267239-d08deb78bb1a | Home ("Engineered in India" band), marketing |
-| team-meeting.webp | photo-1577962917302-cd874c4e31d2 | About |
-| team-whiteboard.webp | photo-1758873269811-4e62e346b4b7 | Services |
-| code-screen.webp | photo-1555066931-4365d14bab8c | Service pages: Build |
-| analytics-dashboard.webp | photo-1551288049-bebda4e38f71 | Service pages: AI & data |
-| network-cables.webp | photo-1558494949-ef010cbdcc31 | Service pages: Automate & integrate |
-| whiteboard-sketch.webp | photo-1532622785990-d2c36a76f5a6 | Service pages: Design, advise & support |
-| computer-lab.webp | photo-1569653402334-2e98fbaa80ee | Online assessments, marketing |
-| exam-hall.webp | photo-1686624386665-4cd01b96d0f6 | Managed hiring drives |
-| city-window.webp | photo-1566746631278-37f6e978d02c | Careers hero |
-| young-team-walking.webp | photo-1549057446-9f5c6ac91a04 | Careers, marketing |
-| pair-coding.webp | photo-1573165265437-f5e267bb3db6 | Careers |
-| team-laptops.webp | photo-1522071820081-009f0129c71c | Careers |
-| friends-campus.webp | photo-1517486808906-6ca8b3f04846 | Careers (early careers) |
-| desk-laptop.webp | photo-1763568258320-c954a19683e3 | Spare |
-| residential-tower.webp | photo-1663985139222-6af2f8646104 | Spare (Minute One / real estate) |
-| glass-atrium.webp | photo-1531972111231-7482a960e109 | Spare |
+| city-window.webp | Envato Elements | Home hero slideshow, Careers hero, Minute One hero |
+| team-whiteboard.webp | Envato Elements | Home hero slideshow, Services page header, home services cards |
+| pair-coding.webp | Envato Elements | Home hero slideshow, Careers |
+| team-laptops.webp | Envato Elements | Home hero slideshow, Careers, home services cards, industry-page banner |
+| analytics-dashboard.webp | Envato Elements | Home hero slideshow, AI & data service cards |
+| whiteboard-sketch.webp | Envato Elements | Home hero slideshow, Design, advise & support service cards |
+| young-team-walking.webp | Envato Elements | Home hero slideshow, Careers |
+| real-estate-visit.webp | Envato Elements | Real estate industry |
+| clinic-reception.webp | Envato Elements | Premium clinics industry |
+| counselling-session.webp | Envato Elements | Education & edtech industry |
+| startup-team.webp | Envato Elements | Startups industry |
+| friends-campus.webp | Envato Elements | Careers (early careers) |
+| computer-lab.webp | Envato Elements | Online assessments service |
+| exam-hall.webp | Envato Elements | Managed hiring drives service |
+| code-screen.webp | Envato Elements | Build service cards |
+| team-meeting.webp | Envato Elements | Industries page header, About |
+| glass-atrium.webp | Envato Elements | Home band ("One accountable team") |
+| workflow-automation.webp | Envato Elements | Home hero slideshow (Automation & integration slide), Automate & integrate service cards |
+| desk-laptop.webp | Unsplash photo-1763568258320-c954a19683e3 | Spare |
+| residential-tower.webp | Unsplash photo-1663985139222-6af2f8646104 | Spare |
+| sea-link.webp | Unsplash photo-1569758267239-d08deb78bb1a | Spare, marketing |
 
-Each is at `https://unsplash.com/photos/<id>` searchable by the ID after `photo-`.
+Unsplash photos are at `https://unsplash.com/photos/<id>`, searchable by the ID after `photo-`. For Envato photos, your Envato Elements download history (Account, Downloads) shows each item and its licence certificate.
 
 ## Generated covers
 
