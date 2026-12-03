@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import type { ReactNode } from "react";
 import CareersExplorer from "@/components/CareersExplorer";
 import Photo from "@/components/Photo";
-import TextRoll from "@/components/fx/TextRoll";
-import ScrollWords from "@/components/fx/ScrollWords";
 import { openRoles, talentPool } from "@/lib/careers";
 import { baseOpenGraph, site } from "@/lib/site";
+import { ArrowUR, HeroV2 } from "@/components/v2/parts";
+import { SectionV2, SplitV2, StepsV2 } from "@/components/v2/kit";
+import "@/app/v2-pages-b.css";
 
 const description =
   "Careers at Logic & Loop: engineering, AI and data, design, delivery, talent assessment, growth and early careers. See the teams we hire for and join the talent pool.";
@@ -44,111 +45,99 @@ export default function Careers() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
-      <section className="cx-hero" aria-labelledby="cx-h">
-        <Photo name="city-window" className="cx-hero__img" sizes="100vw" priority alt="" />
-        <div className="wrap cx-hero__inner">
-          <ol className="crumbs" aria-label="Breadcrumb">
-            <li><Link href="/">Home</Link></li>
-            <li aria-current="page">Careers</li>
-          </ol>
-          <h1 id="cx-h" className="display">Build the systems businesses run on.</h1>
-          <p className="lead">
-            Engineers, designers, AI specialists and operators who want their work in production, not in a slide deck.
-          </p>
-          <div className="hero__cta">
-            {open ? (
-              <>
-                <a className="btn btn--primary btn--lg roll-host" href="#roles"><TextRoll>{`See ${open} open ${open === 1 ? "role" : "roles"}`}</TextRoll></a>
-                <a className="link-draw roll-host cx-hero__pool" href={talentPool()}><TextRoll center={false}>Join the talent pool</TextRoll></a>
-              </>
-            ) : (
-              <a className="btn btn--primary btn--lg roll-host" href={talentPool()}><TextRoll>Join the talent pool</TextRoll></a>
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="why-h">
-        <div className="wrap">
-          <div className="section-head">
-            <div>
-              <p className="kicker">Why Logic &amp; Loop</p>
-              <h2 id="why-h" className="h2">Ambitious work, with the people who answer for it.</h2>
-            </div>
-            <p className="lead">A technology services company with products of its own, working with businesses that depend on their software every day.</p>
-          </div>
-          <div className="cx-mosaic">
-            <Photo name="young-team-walking" className="cx-mosaic__a" sizes="(max-width: 860px) 100vw, 60vw" />
-            <Photo name="pair-coding" className="cx-mosaic__b" sizes="(max-width: 860px) 100vw, 40vw" />
-            <Photo name="team-laptops" className="cx-mosaic__c" sizes="(max-width: 860px) 100vw, 40vw" />
-          </div>
-          <div className="features cx-reasons">
-            {reasons.map((r) => (
-              <div className="feature" key={r.h}><h3 className="h3">{r.h}</h3><p>{r.p}</p></div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {open ? (
-        <section className="section section--rule" id="roles" aria-labelledby="roles-h">
-          <div className="wrap">
-            <div className="section-head">
-              <div>
-                <p className="kicker">Open roles</p>
-                <h2 id="roles-h" className="h2">{open} open {open === 1 ? "role" : "roles"}.</h2>
-              </div>
-              <p className="lead">Open any role to see what the work involves and apply.</p>
-            </div>
-            <CareersExplorer />
-          </div>
-        </section>
-      ) : (
-        <section className="cx-none" id="roles" aria-labelledby="roles-h">
-          <div className="wrap cx-none__inner">
-            <span className="cx-none__dot" aria-hidden="true" />
-            <h2 id="roles-h" className="h2">We&rsquo;re not hiring right now.</h2>
-            <p className="lead">
-              There are no open roles at the moment. We&rsquo;re always glad to meet good people, though: join the talent pool and we&rsquo;ll write to you when a role opens that fits.
-            </p>
-            <a className="btn btn--primary btn--lg roll-host" href={talentPool()}><TextRoll>Join the talent pool</TextRoll></a>
-          </div>
-        </section>
-      )}
-
-      <section className="vision dark" aria-labelledby="hire-h">
-        <div className="wrap">
-          <div className="vision__grid">
-            <h2 id="hire-h" className="vision__label">How we hire</h2>
-            <ScrollWords className="vision__text" text="Five steps, no trick questions, and a person on the other side of every one of them." />
-          </div>
-          <ol className="cx-steps">
-            {steps.map(([h, p], i) => (
-              <li key={h}>
-                <span className="cx-steps__n">{i + 1}</span>
-                <h3>{h}</h3>
-                <p>{p}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="early-h">
-        <div className="wrap cx-early">
-          <Photo name="friends-campus" className="cx-early__img" sizes="(max-width: 860px) 100vw, 40vw" />
-          <div>
-            <p className="kicker">Early careers</p>
-            <h2 id="early-h" className="h2">Start your career on real work.</h2>
-            <p className="lead">
-              Six-month internships in engineering and design, with a senior mentor, code review on everything you ship, and a clear path to a full-time role.
-            </p>
-            <div className="hero__cta" style={{ marginTop: 28 }}>
-              <a className="btn btn--primary roll-host" href={talentPool()}><TextRoll>Join the talent pool</TextRoll></a>
-            </div>
-          </div>
-        </div>
-      </section>
+      <NewHead open={open} />
+      <NewBody open={open} />
     </>
+  );
+}
+
+/** The arrow button as a plain link, for in-page anchors and the talent-pool email. */
+function PlainArrow({ href, children, tone = "dark" }: { href: string; children: ReactNode; tone?: "dark" | "light" }) {
+  return (
+    <a className={`v2-ab v2-ab--${tone}`} href={href}>
+      <span className="v2-ab__label">{children}</span>
+      <span className="v2-ab__go"><ArrowUR /></span>
+    </a>
+  );
+}
+
+/* New header and body, the industries-style redesign. */
+function NewHead({ open }: { open: number }) {
+  return (
+    <HeroV2
+      crumbs={[{ href: "/", label: "Home" }, { label: "Careers" }]}
+      title="Build the systems businesses run on."
+      intro="Engineers, designers, AI specialists and operators who want their work in production, not in a slide deck."
+      image={{ photo: "city-window" }}
+      stats={[]}
+    >
+      <div className="v2-hero__actions">
+        {open ? (
+          <>
+            <PlainArrow href="#roles">{`See ${open} open ${open === 1 ? "role" : "roles"}`}</PlainArrow>
+            <a className="v2-hero__alt" href={talentPool()}>Join the talent pool</a>
+          </>
+        ) : (
+          <PlainArrow href={talentPool()}>Join the talent pool</PlainArrow>
+        )}
+      </div>
+    </HeroV2>
+  );
+}
+
+function NewBody({ open }: { open: number }) {
+  return (
+    <>
+      <NewWhy />
+
+      <NewRoles open={open} />
+
+      <SectionV2 id="hire" tone="night" kicker="How we hire" title="Five steps, no trick questions, and a person on the other side of every one of them.">
+        <StepsV2 steps={steps.map(([h, p]) => ({ h, p }))} />
+      </SectionV2>
+
+      <NewEarly />
+    </>
+  );
+}
+
+/** The new "Why Logic & Loop": photo mosaic, then the four reasons as numbered steps. */
+function NewWhy() {
+  return (
+    <SectionV2 id="why" kicker="Why Logic & Loop" title="Ambitious work, with the people who answer for it." intro="A technology services company with products of its own, working with businesses that depend on their software every day.">
+      <div className="v2x-mosaic">
+        <Photo name="young-team-walking" className="v2x-mosaic__a" sizes="(max-width: 860px) 100vw, 60vw" />
+        <Photo name="pair-coding" sizes="(max-width: 860px) 100vw, 40vw" />
+        <Photo name="team-laptops" sizes="(max-width: 860px) 100vw, 40vw" />
+      </div>
+      <StepsV2 steps={reasons} />
+    </SectionV2>
+  );
+}
+
+/** The new open-roles band, or the sage "not hiring" band. */
+function NewRoles({ open }: { open: number }) {
+  return open ? (
+    <SectionV2 id="roles" tone="mist" kicker="Open roles" title={`${open} open ${open === 1 ? "role" : "roles"}.`} intro="Open any role to see what the work involves and apply.">
+      <CareersExplorer />
+    </SectionV2>
+  ) : (
+    <SectionV2 id="roles" tone="sage" title="We’re not hiring right now." intro="There are no open roles at the moment. We’re always glad to meet good people, though: join the talent pool and we’ll write to you when a role opens that fits.">
+      <div className="v2x-none">
+        <div className="v2x-actions"><PlainArrow href={talentPool()}>Join the talent pool</PlainArrow></div>
+      </div>
+    </SectionV2>
+  );
+}
+
+/** The new "Early careers" split: photo beside the internship copy. */
+function NewEarly() {
+  return (
+    <SectionV2 id="early">
+      <SplitV2 kicker="Early careers" title="Start your career on real work." media={<Photo name="friends-campus" sizes="(max-width: 900px) 100vw, 46vw" />}>
+        <p>Six-month internships in engineering and design, with a senior mentor, code review on everything you ship, and a clear path to a full-time role.</p>
+        <div><PlainArrow href={talentPool()}>Join the talent pool</PlainArrow></div>
+      </SplitV2>
+    </SectionV2>
   );
 }

@@ -37,7 +37,7 @@ function Beam({ box, from, to, curve = 0, delay = 0, reverse = false }: {
 
   const x = reverse ? { x1: ["90%", "-10%"], x2: ["100%", "0%"] } : { x1: ["10%", "110%"], x2: ["0%", "100%"] };
   return (
-    <svg className="hub__beam" width={size.w} height={size.h} viewBox={`0 0 ${size.w} ${size.h}`} fill="none">
+    <svg className="hub__beam" aria-hidden="true" width={size.w} height={size.h} viewBox={`0 0 ${size.w} ${size.h}`} fill="none">
       <path d={d} stroke="currentColor" strokeOpacity=".18" strokeWidth="2" strokeLinecap="round" />
       {!reduce && (
         <>

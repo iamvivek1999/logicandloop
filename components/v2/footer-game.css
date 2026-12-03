@@ -1,0 +1,110 @@
+/* Styles for the parked tic-tac-toe footer (components/v2/FooterV2.tsx).
+   Not on the site: imported only by FooterV2, which nothing renders yet.
+   Uses tokens and .v2-ab from app/v2.css. */
+@keyframes v2-rise { from { opacity: 0; transform: translateY(8px); } }
+/* ---------- Footer ---------- */
+.footer.v2-foot { background: var(--v2-night); color: #e9ebe7; padding: clamp(72px, 9vw, 120px) 0 28px; }
+.v2-foot__top { text-align: center; display: grid; justify-items: center; gap: 28px; padding-bottom: clamp(56px, 8vw, 100px); }
+.v2-foot__top h2 { font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.1rem); color: #fff; max-width: 18em; }
+.v2-foot__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.v2-foot__ask { font: 500 1.15rem/1.35 var(--sans); color: #fff; }
+.v2-foot__lists { display: grid; grid-template-columns: repeat(3, minmax(0, auto)); gap: 32px; margin-top: 56px; }
+.v2-foot h3 { font: 650 0.78rem var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #fff; margin-bottom: 18px; }
+.v2-foot .v2-foot__h-gap { margin-top: 28px; }
+.v2-foot ul { list-style: none; padding: 0; display: grid; gap: 12px; font: 0.92rem var(--sans); color: #c9ccc6; }
+.v2-foot ul a:hover { color: #fff; text-decoration: none; }
+.v2-foot ul span { font-size: 0.75em; opacity: .7; }
+.v2-foot__right { display: grid; justify-items: end; gap: 28px; }
+.v2-foot__brand { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; font: 700 1.35rem var(--sans); color: #fff; letter-spacing: -0.03em; }
+.v2-foot__brand:hover { text-decoration: none !important; }
+.v2-foot__contact { display: flex; gap: 20px; font: 0.9rem var(--sans); color: #c9ccc6; }
+.v2-foot__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 56px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .1); font: 0.82rem var(--sans); color: #9a9e98; }
+.v2-foot__base a { color: #c9ccc6; }
+.v2-foot__end { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.v2-foot__end button { font-size: inherit; color: #c9ccc6; }
+@media (max-width: 960px) {
+  .v2-foot__grid { grid-template-columns: 1fr; }
+  .v2-foot__right { justify-items: center; order: -1; }
+  .v2-foot__lists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.v2-ff { display: grid; gap: 12px; margin-top: 22px; max-width: 340px; font-family: var(--sans); }
+.v2-ff input { padding: 15px 16px; background: #1d1e1c; border: 1px solid transparent; color: #fff; font-size: 0.95rem; outline: none; transition: border-color .2s; }
+.v2-ff input:focus { border-color: #5c645d; }
+.v2-ff input::placeholder { color: #7d827b; }
+.v2-ff .v2-ab { justify-self: start; margin-top: 14px; }
+.v2-ff__honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.v2-ff__note { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: #8d928b; }
+.v2-ff__note b { color: #fff; }
+.v2-ff__err { color: #f3a29c; font-size: 0.86rem; }
+.v2-ff__done { padding: 16px; background: #1d1e1c; border-left: 3px solid var(--v2-mint); color: #e9ebe7; }
+
+/* ---------- Tic-tac-toe ---------- */
+.ttt { width: min(100%, 460px); display: grid; gap: 14px; }
+.ttt__board { position: relative; aspect-ratio: 1; width: 100%; }
+.ttt__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ttt__title { font: 700 23px var(--v2-serif); font-size-adjust: from-font; letter-spacing: 1.6px; fill: #3c3b42; }
+.ttt__title--lip { fill: #fff6e6; opacity: .65; }
+.ttt__maker { font: italic 500 10.5px var(--v2-serif); letter-spacing: 1.2px; fill: #7d5b3c; opacity: .85; }
+.ttt__grid { position: absolute; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); }
+.ttt__cell { position: relative; padding: 9%; border: 0; background: none; cursor: pointer; border-radius: 6px; -webkit-tap-highlight-color: transparent; }
+.ttt__cell:disabled { cursor: default; }
+.ttt__cell:focus-visible { outline: 2px dashed rgba(60, 40, 20, .55); outline-offset: -6px; }
+/* A faint pencil X shows where your mark would go. */
+.ttt__cell:not(:disabled):hover::after {
+  content: ""; position: absolute; inset: 26%; opacity: .16;
+  background: linear-gradient(45deg, transparent 46%, #2a1c10 46%, #2a1c10 54%, transparent 54%), linear-gradient(-45deg, transparent 46%, #2a1c10 46%, #2a1c10 54%, transparent 54%);
+}
+.ttt__win { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.ttt__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; font-family: var(--sans); }
+.ttt__status { font-size: 0.95rem; color: #e9ebe7; min-height: 1.4em; }
+.ttt__score { display: flex; gap: 14px; font-size: 0.8rem; color: #8d928b; font-variant-numeric: tabular-nums; }
+.ttt__again { padding: 9px 14px; background: var(--v2-mint); color: var(--v2-ink); border: 0; cursor: pointer; font: 600 0.85rem var(--sans); animation: v2-rise .4s ease-out both; }
+.ttt__again:hover { background: #fff; }
+
+/* Branded marks: scorch halo, lit lip, iron groove, dark core, and a hot layer that
+   burns in then cools away. The static, fully engraved state is the default; the
+   burn-in only runs for people who haven't asked for reduced motion. */
+.mark { width: 100%; height: 100%; overflow: visible; display: block; }
+.mark path, .ttt__win path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mark__scorch { stroke: #6b3510; stroke-width: 17; opacity: .22; filter: blur(2.5px); }
+.mark__lip { stroke: #fff3de; stroke-width: 10; opacity: .55; transform: translate(1.1px, 1.6px); }
+.mark__groove { stroke: url(#ttt-iron); stroke-width: 9; }
+.mark__core { stroke: #121214; stroke-width: 3.2; opacity: .75; transform: translate(-0.4px, -0.6px); }
+.mark__hot { display: none; stroke: #ffd27a; stroke-width: 7; filter: drop-shadow(0 0 2px #ff7a12) drop-shadow(0 0 6px #ff4d00); }
+.mark__sparks { display: none; }
+.mark__sparks circle { fill: #ffcf6b; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.ttt__win .mark__scorch { stroke-width: 6; filter: blur(1px); }
+.ttt__win .mark__lip { stroke-width: 3.6; transform: translate(.4px, .6px); }
+.ttt__win .mark__groove { stroke: #2b2b30; stroke-width: 3.2; }
+.ttt__win .mark__core { stroke-width: 1.1; transform: none; }
+.ttt__win .mark__hot { stroke-width: 2.6; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .mark path, .ttt__win path {
+    stroke-dasharray: var(--len) 400; stroke-dashoffset: var(--len);
+    animation: ttt-draw .42s cubic-bezier(.55, 0, .35, 1) var(--delay, 0s) forwards;
+  }
+  .ttt__win path { animation-duration: .6s; }
+  .mark .mark__hot, .ttt__win .mark__hot {
+    display: inline;
+    animation: ttt-draw .42s cubic-bezier(.55, 0, .35, 1) var(--delay, 0s) forwards, ttt-cool 1.5s ease-out calc(var(--delay, 0s) + .3s) forwards;
+  }
+  .mark__sparks { display: inline; }
+  .mark__sparks circle { animation: ttt-spark .55s ease-out calc(var(--delay, 0s) + .3s) forwards; }
+  .ttt__cell:has(.mark) { animation: ttt-press .3s ease-out; }
+}
+@keyframes ttt-draw { to { stroke-dashoffset: 0; } }
+@keyframes ttt-cool {
+  0% { stroke: #fff3c4; opacity: 1; }
+  30% { stroke: #ff8a24; opacity: 1; }
+  70% { stroke: #9e2c00; opacity: .55; }
+  100% { stroke: #3a1500; opacity: 0; }
+}
+@keyframes ttt-spark {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(0) scale(1.2); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(18px) scale(.3); }
+}
+@keyframes ttt-press { 40% { transform: scale(.97); } }
+
+.v2-foot__brand svg { flex: none; width: 36px; height: 36px; }

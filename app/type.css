@@ -1,0 +1,41 @@
+/* =====================================================================
+   One typography across the site: the redesign's type (app/v2.css) applied
+   to the older pieces still in use (home hero, the "Start a project" band,
+   the footer, any .display / .h2 / .h3 / .kicker / .lead left over).
+   Headlines: Source Serif 4. Labels: small uppercase in var(--sans).
+   Body copy: var(--serif), which refresh.css points at Funnel Sans.
+   Loaded last in app/layout.tsx so it wins over the older stylesheets.
+   ===================================================================== */
+
+/* Headlines */
+.display, .h1, .h2, .h3, .h-hero__h, .cv {
+  font-family: var(--v2-serif);
+  font-size-adjust: from-font;
+  font-weight: 420;
+  font-stretch: normal;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.h-hero__h, .cv { letter-spacing: -0.03em; line-height: 1; }
+.h2 { font-size: clamp(2rem, 1.3rem + 2.2vw, 3rem); }
+.h3 { font-size: 1.35rem; line-height: 1.25; }
+
+/* Small labels above headlines */
+.kicker {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: 600 .78rem var(--sans);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.kicker::before { display: none; }
+.dark .kicker, .night .kicker, .glow .kicker { color: var(--v2-muted-dark); }
+
+/* Intro paragraphs */
+.lead { font-family: var(--serif); font-size: 1.05rem; line-height: 1.6; }
+
+/* Footer column titles read as labels */
+.footer h4 { font: 600 .78rem var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--v2-muted-dark); }

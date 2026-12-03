@@ -127,7 +127,7 @@ export default function UseCases() {
               <div className="uc__body">
                 <h3 className="h3">{x.h}</h3>
                 <p>{x.p}</p>
-                {x.slug && <Link className="link-draw uc__more" href={`/industries/${x.slug}`}>How it works for {x.who.toLowerCase()} →</Link>}
+                {x.slug && <Link className="link-draw uc__more" href={`/industries/${x.slug}`}>How it works for {x.who.toLowerCase()} <span aria-hidden="true">→</span></Link>}
               </div>
             )}
             {i === on && <span className="uc__bar" key={`${on}-${running}`} aria-hidden="true" />}

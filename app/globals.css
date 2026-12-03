@@ -58,8 +58,9 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
 }
+/* clip, not hidden: no sideways scroll, and sticky elements keep working */
+html, body { overflow-x: clip; }
 img, svg, canvas { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button, input, select, textarea { font: inherit; color: inherit; }
@@ -67,14 +68,15 @@ input, select, textarea, button { font-family: var(--sans); }
 ::selection { background: var(--marigold); color: var(--graphite); }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.dark :focus-visible { outline-color: var(--marigold); }
+/* On dark surfaces the ring turns marigold, so it stays at 3:1 or better. */
+:is(.dark, .night, .glow, .footer, .hh, .v2-s--night, .v2-slim__band, .v2-icard) :focus-visible, .v2-icard:focus-visible { outline-color: var(--marigold); }
 
 .wrap { width: min(var(--wrap), 100% - 2 * var(--gutter)); margin-inline: auto; }
 .skip {
-  position: absolute; left: -999px; top: 8px; z-index: 100;
+  position: absolute; left: 8px; top: 8px; z-index: 100; transform: translateY(-200%);
   background: var(--graphite); color: #fff; padding: 10px 16px; border-radius: var(--radius); font-family: var(--sans);
 }
-.skip:focus { left: 8px; }
+.skip:focus { transform: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------- Type ---------- */
@@ -130,7 +132,7 @@ input, select, textarea, button { font-family: var(--sans); }
 .btn--ghost-light:hover { border-color: var(--on-dark); }
 .btn--sm { padding: 11px 16px; font-size: 0.875rem; }
 .btn--block { width: 100%; }
-.btn[disabled] { opacity: .6; cursor: progress; }
+.btn[disabled] { background: var(--v2-sage, #dfe7de); color: var(--v2-muted, #56625a); border-color: transparent; cursor: not-allowed; }
 .btn .ico { width: 18px; height: 18px; flex: none; }
 
 /* The main call to action: dark pill, arrow in a circle, and a marigold light that
@@ -378,24 +380,21 @@ input, select, textarea, button { font-family: var(--sans); }
 @media (max-width: 860px) { .cta-band { grid-template-columns: 1fr; } .cta-band__actions { justify-content: flex-start; } }
 
 /* ---------- Footer ---------- */
-/* Black, with a teal glow from the top and a marigold glow from below the wordmark. */
+/* Flat deep spruce, the same green as the home hero and the intro. */
 .footer {
   position: relative; overflow: hidden; color: var(--on-dark); padding-block: clamp(72px, 9vw, 104px) 36px; font-family: var(--sans);
-  background:
-    radial-gradient(45% 60% at 50% 105%, rgba(240, 171, 22, 0.28), transparent 70%),
-    radial-gradient(60% 50% at 50% 0%, rgba(27, 86, 80, 0.5), transparent 70%),
-    #000;
+  background: #0b2622;
 }
 .footer__grid { display: grid; grid-template-columns: 1.4fr repeat(4, 1fr); gap: 32px; }
 .footer h4 { font-size: 0.9rem; font-weight: 600; color: var(--on-dark-muted); margin-bottom: 14px; }
 .footer ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: 0.95rem; }
 .footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .footer__brand p { color: var(--on-dark-muted); max-width: 22em; margin-top: 14px; font-size: 0.95rem; }
-/* Spans the content width, up to 286px tall on wide screens, fading from marigold into the black. */
+/* Spans the content width, up to 286px tall on wide screens, in solid ink one step up from the footer. */
 .footer__mark {
   margin-top: clamp(48px, 7vw, 80px); text-align: center; white-space: nowrap; user-select: none;
   font-weight: 800; font-stretch: 78%; letter-spacing: -0.05em; line-height: 0.82; font-size: clamp(3.4rem, 19.6vw, 17.9rem);
-  background: linear-gradient(180deg, rgba(240, 171, 22, 0.95), rgba(240, 171, 22, 0.05) 85%); -webkit-background-clip: text; background-clip: text; color: transparent;
+  color: #16362f;
 }
 .footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--deep-line); color: var(--on-dark-muted); font-size: var(--step--1); }
 .footer__end { display: inline-flex; gap: 20px; }
@@ -603,7 +602,7 @@ input, select, textarea, button { font-family: var(--sans); }
 
 /* Cookie choice (components/Consent.tsx) */
 .consent {
-  position: fixed; left: 20px; bottom: 20px; z-index: 60; width: min(380px, calc(100vw - 40px));
+  position: fixed; left: 20px; bottom: 20px; z-index: 60; width: min(380px, calc(100% - 40px));
   padding: 20px; border: 1.5px solid var(--graphite); border-radius: 10px; background: var(--surface);
   box-shadow: 0 18px 50px -20px rgba(27, 30, 34, .45); font-family: var(--sans);
   transform: translateY(16px); opacity: 0; visibility: hidden; transition: transform .35s cubic-bezier(0.2, 0.7, 0.1, 1), opacity .25s, visibility .35s;
@@ -612,7 +611,7 @@ input, select, textarea, button { font-family: var(--sans); }
 .consent__h { font-weight: 700; font-size: 1.02rem; }
 .consent__p { margin-top: 6px; font-family: var(--serif); font-size: 0.93rem; line-height: 1.5; color: var(--lichen); }
 .consent__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 16px; }
-@media (max-width: 480px) { .consent { left: 12px; bottom: 12px; width: calc(100vw - 24px); } }
+@media (max-width: 480px) { .consent { left: 12px; bottom: 12px; width: calc(100% - 24px); } }
 
 /* 404 */
 .nf { min-height: 70vh; display: grid; align-content: center; gap: 24px; }

@@ -1,0 +1,75 @@
+/* =====================================================================
+   v2 page extras (set C): products, contact, book, FAQ, hours calculator
+   and 404 in the industries-page design. Builds on app/v2.css; every class
+   here is prefixed v2x-.
+   ===================================================================== */
+
+/* Small print under a hero (products). */
+.v2x-fine { font: 500 .85rem var(--sans); letter-spacing: .02em; color: var(--v2-muted); }
+
+/* Phone mockup as the visual of a split (Minute One). */
+.v2x-phone { display: grid; justify-items: center; }
+.v2x-cap { display: block; margin-top: 16px; max-width: 30em; font: 500 .82rem/1.45 var(--sans); color: var(--v2-muted); text-align: center; }
+
+/* Founding pilot offer on a night section (Minute One). */
+.v2x-offer { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(24px, 4vw, 64px); margin-top: clamp(40px, 5vw, 64px); padding: clamp(24px, 3.4vw, 44px); border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .03); }
+.v2x-offer__tag, .v2x-plan__tag { display: inline-block; padding: 6px 10px; background: var(--v2-mint); color: var(--v2-ink); font: 600 .72rem var(--sans); letter-spacing: .08em; text-transform: uppercase; }
+.v2x-offer h3 { margin-top: 20px; font-size: clamp(1.7rem, 1.2rem + 1.3vw, 2.3rem); color: #fff; }
+.v2x-offer__for { margin-top: 10px; color: var(--v2-text-dark); line-height: 1.55; }
+.v2x-offer__price { margin-top: 24px; font-size: 1.7rem; color: #fff; }
+.v2x-offer__price small, .v2x-plan__price small { display: block; margin-top: 8px; font: .88rem/1.4 var(--sans); letter-spacing: 0; }
+.v2x-offer__price small { color: var(--v2-muted-dark); }
+.v2x-offer__go, .v2x-plan__go { margin-top: 28px; }
+@media (max-width: 860px) { .v2x-offer { grid-template-columns: 1fr; } }
+
+/* Loop OS: the steps beside the 3D loop scene, and the licence cards. */
+.v2x-duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.v2x-duo .v2-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.v2x-stage .p-hero__stage { width: 100%; height: 480px; }
+@media (max-width: 960px) {
+  .v2x-duo { grid-template-columns: 1fr; }
+  .v2x-stage .p-hero__stage { height: 360px; }
+}
+@media (max-width: 560px) { .v2x-duo .v2-steps { grid-template-columns: 1fr; } }
+
+.v2x-plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+.v2x-plan { display: flex; flex-direction: column; padding: clamp(22px, 2.6vw, 32px); background: #fff; border: 1px solid var(--v2-line); }
+.v2x-plan.is-mark { border-color: var(--v2-ink); box-shadow: 0 24px 50px -36px rgba(20, 40, 30, .6); }
+.v2x-plan__tag { align-self: flex-start; margin-bottom: 16px; }
+.v2x-plan h3 { font-size: 1.9rem; color: var(--v2-ink); }
+.v2x-plan__for { margin-top: 10px; min-height: 3em; color: var(--v2-text); line-height: 1.5; }
+.v2x-plan__price { margin: 20px 0 22px; padding-bottom: 20px; border-bottom: 1px solid var(--v2-line); font-size: 1.5rem; color: var(--v2-ink); }
+.v2x-plan__price small { color: var(--v2-muted); }
+.v2x-plan .v2-checks { margin-bottom: 4px; }
+.v2x-plan__go { margin-top: auto; padding-top: 28px; }
+@media (max-width: 900px) { .v2x-plans { grid-template-columns: 1fr; } .v2x-plan__for { min-height: 0; } }
+
+/* Contact and book: the form or booking widget beside a quiet aside. */
+.v2x-contact { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.v2x-aside { display: grid; gap: 32px; }
+.v2x-box { padding: clamp(22px, 2.4vw, 30px); background: var(--v2-sage-2); }
+.v2x-box h2 { font-size: 1.6rem; color: var(--v2-ink); }
+.v2x-num { list-style: none; counter-reset: v2x; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+.v2x-num li { counter-increment: v2x; display: grid; grid-template-columns: 30px 1fr; gap: 10px; line-height: 1.55; color: var(--v2-ink-2); }
+.v2x-num li::before { content: counter(v2x, decimal-leading-zero); font: 600 .82rem/1.9 var(--sans); color: var(--v2-muted); }
+.v2x-ways { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--v2-ink); }
+.v2x-ways a { display: grid; grid-template-columns: 36px 1fr 20px; gap: 14px; align-items: center; padding: 16px 6px; border-bottom: 1px solid var(--v2-line); color: var(--v2-ink); transition: background-color .2s; }
+.v2x-ways a:hover, .v2x-ways a:focus-visible { background: var(--v2-tint); }
+.v2x-ways__ico { display: grid; place-items: center; width: 36px; height: 36px; background: var(--v2-tint); color: #3a5a47; }
+.v2x-ways__ico svg { width: 18px; height: 18px; }
+.v2x-ways strong { display: block; font: 600 1rem var(--sans); }
+.v2x-ways small { display: block; margin-top: 2px; font-size: .86rem; color: var(--v2-muted); overflow-wrap: anywhere; }
+.v2x-ways a > svg { color: var(--v2-muted); transition: transform .2s, color .2s; }
+.v2x-ways a:hover > svg { color: var(--v2-ink); transform: translate(2px, -2px); }
+.v2x-alt { line-height: 1.65; color: var(--v2-text); }
+.v2x-alt a, .v2x-bridge a { color: var(--v2-link); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .v2x-contact { grid-template-columns: 1fr; } }
+
+/* FAQ page: the line under the answers. */
+.v2x-bridge { max-width: 860px; margin: 40px auto 0; text-align: center; color: var(--v2-text); }
+
+/* Hours calculator: the shared calculator, squared off to match the new design. */
+.v2x-calc .calc { border-radius: 0; background: #fff; border: 1px solid var(--v2-line); }
+
+/* 404: the hero fills more of the screen. */
+.v2x-nf .v2-hero { min-height: min(70vh, 640px); display: grid; align-content: center; }
