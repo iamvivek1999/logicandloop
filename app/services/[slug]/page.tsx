@@ -7,10 +7,11 @@ import { hasCover } from "@/components/Photo";
 import { baseOpenGraph, bookingHref, bookingReady, site } from "@/lib/site";
 import Faq from "@/components/fx/Faq";
 import { searchTitle } from "@/lib/search-titles";
-import { ArrowButton, HeroV2 } from "@/components/v2/parts";
+import { HeroV2 } from "@/components/v2/parts";
 import { CheckListV2, RowTable, SectionV2, StepsV2 } from "@/components/v2/kit";
 import ServiceFigure from "@/components/v2/ServiceFigure";
 import "@/app/v2-pages-b.css";
+import Cta from "@/components/Cta";
 
 export const dynamicParams = false;
 
@@ -114,8 +115,8 @@ function NewBody({ s, prev, next, related }: Props) {
           </div>
         </dl>
         <div className="v2x-actions">
-          <ArrowButton href={`/contact?topic=${s.slug}`}>Get a fixed quote</ArrowButton>
-          <span className="v2x-ab-line"><ArrowButton href={bookingHref} tone="light" external={bookingReady}>Book a 30-minute call</ArrowButton></span>
+          <Cta href={`/contact?topic=${s.slug}`}>Get a fixed quote</Cta>
+          <Cta href={bookingHref} kind="secondary" external={bookingReady}>Book a 30-minute call</Cta>
         </div>
         {(s.group === "automate" || s.group === "ai") && (
           <p className="v2x-note">

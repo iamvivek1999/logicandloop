@@ -1,0 +1,140 @@
+/* ==========================================================================
+   Call-to-action buttons (components/Cta.tsx). One look on every page.
+   The look is <html data-cta="…">, set from CTA_LOOK in lib/cta.ts. Each look
+   only sets the custom properties the shared rules read. In the lab a button
+   can carry data-look="…", which wins over the page's look.
+   ========================================================================== */
+
+.cta {
+  /* the background it sits on: light by default, .cta--dark on dark or photos */
+  --k: #1d2620; --k-inv: #ffffff; --k-line: rgba(29, 38, 32, .24);
+  --k-brand: #12363a; --k-brand-ink: #ffffff;
+  --sun: #f0ab16; --sun-hi: #f6c75a; --mint: #d3eadb; --sun-ink: #1b1e22;
+  --py: 14px; --px: 20px; --fs: 0.95rem;
+
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--gap, 10px);
+  padding: var(--pad, var(--py) var(--px));
+  border: var(--bw, 1px) solid var(--bd, transparent);
+  border-radius: var(--r, 999px);
+  background: var(--bg, transparent); color: var(--fg, inherit);
+  box-shadow: var(--sh, none);
+  font: var(--fw, 600) var(--fs) / 1 var(--sans); letter-spacing: -0.005em;
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .2s var(--ease-out, ease), background-color .2s, color .2s, border-color .2s, box-shadow .2s;
+}
+.cta--dark,
+html[data-nav-on="dark"] .snav .cta,
+html:not([data-nav-on]):has(main > .hh:first-child) .snav .cta {
+  --k: #ffffff; --k-inv: #12201f; --k-line: rgba(255, 255, 255, .38);
+  --k-brand: #ffffff; --k-brand-ink: #12201f;
+}
+.cta--sm { --py: 10px; --px: 16px; --fs: 0.875rem; }
+.cta--lg { --py: 18px; --px: 26px; --fs: 1.05rem; }
+
+.cta__label { display: inline-flex; align-items: center; gap: 10px; padding: var(--label-pad, 0); }
+.cta__label .ico { width: 18px; height: 18px; flex: none; }
+.cta__go {
+  display: var(--go-display, none); place-items: center; flex: none; align-self: var(--go-self, center);
+  width: var(--go-w, auto); height: var(--go-h, auto); border-radius: var(--go-r, 0);
+  background: var(--go-bg, transparent); color: var(--go-fg, currentColor);
+  transition: background-color .2s, transform .3s var(--ease-out, ease);
+}
+.cta__go svg { transition: transform .3s var(--ease-out, ease); }
+
+/* colour sweep layer (only the sweep look gives it a colour) */
+.cta::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--sweep, transparent); transform: scaleX(0); transform-origin: left;
+  transition: transform .45s var(--ease-out, ease);
+}
+
+.cta:where(:hover, :focus-visible):not(:disabled) {
+  background: var(--hbg, var(--bg, transparent)); color: var(--hfg, var(--fg, inherit));
+  border-color: var(--hbd, var(--bd, transparent)); box-shadow: var(--hsh, var(--sh, none));
+  transform: translateY(var(--lift, 0));
+}
+.cta:where(:hover, :focus-visible):not(:disabled)::before { transform: scaleX(1); }
+.cta:where(:hover, :focus-visible):not(:disabled) .cta__go { background: var(--go-hbg, var(--go-bg, transparent)); }
+.cta:where(:hover, :focus-visible):not(:disabled) .cta__go svg { transform: var(--go-move, translate(2px, -2px)); }
+.cta:active:not(:disabled) { transform: translateY(var(--press, 1px)); box-shadow: var(--ash, var(--sh, none)); }
+.cta:focus-visible { outline: 2px solid var(--sun); outline-offset: 3px; }
+.cta:disabled { opacity: .55; cursor: not-allowed; }
+.cta[aria-busy="true"] { cursor: progress; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cta, .cta::before, .cta__go, .cta__go svg { transition: none; }
+  .cta:where(:hover, :focus-visible, :active) { transform: none !important; }
+}
+
+/* ---------- A: Arrow block ---------- */
+:is(:root[data-cta="arrow"] .cta:not([data-look]), .cta[data-look="arrow"]) {
+  --r: 999px; --pad: 4px; --gap: 0; --fw: 500;
+  --label-pad: calc(var(--py) - 4px) 16px calc(var(--py) - 4px) calc(var(--px) - 2px);
+  /* a circle as tall as the label */
+  --go-display: grid; --go-w: calc(var(--py) * 2 - 8px + var(--fs)); --go-h: var(--go-w); --go-r: 50%;
+  --go-bg: var(--mint); --go-fg: #1d2620;
+  --hsh: 0 10px 24px -14px rgba(0, 0, 0, .55);
+}
+:is(:root[data-cta="arrow"] .cta:not([data-look]), .cta[data-look="arrow"]).cta--primary { --bg: var(--k); --fg: var(--k-inv); --bd: var(--k); }
+:is(:root[data-cta="arrow"] .cta:not([data-look]), .cta[data-look="arrow"]).cta--secondary {
+  --fg: var(--k); --bd: var(--k-line); --hbd: var(--k);
+  --go-bg: color-mix(in srgb, var(--k) 8%, transparent); --go-fg: var(--k); --go-hbg: var(--mint);
+}
+:is(:root[data-cta="arrow"] .cta:not([data-look]), .cta[data-look="arrow"]).cta--secondary:where(:hover, :focus-visible) .cta__go { color: #1d2620; }
+
+/* ---------- B: Marigold pill ---------- */
+:is(:root[data-cta="sun"] .cta:not([data-look]), .cta[data-look="sun"]) { --r: 999px; --lift: -2px; --press: 0px; }
+:is(:root[data-cta="sun"] .cta:not([data-look]), .cta[data-look="sun"]).cta--primary {
+  --bg: var(--sun); --fg: var(--sun-ink); --bd: var(--sun); --hbg: var(--sun-hi); --hbd: var(--sun-hi);
+  --sh: 0 14px 30px -14px rgba(240, 171, 22, .7); --hsh: 0 18px 34px -14px rgba(240, 171, 22, .85);
+}
+:is(:root[data-cta="sun"] .cta:not([data-look]), .cta[data-look="sun"]).cta--secondary {
+  --fg: var(--k); --bd: var(--k-line); --hbd: var(--k); --hbg: color-mix(in srgb, var(--k) 6%, transparent);
+}
+
+/* ---------- C: Pill and arrow dot ---------- */
+:is(:root[data-cta="dot"] .cta:not([data-look]), .cta[data-look="dot"]) {
+  --r: 999px; --gap: 12px;
+  --pad: calc(var(--py) - 8px) calc(var(--py) - 8px) calc(var(--py) - 8px) var(--px);
+  --go-display: grid; --go-w: calc(var(--fs) * 2.1 + 4px); --go-h: calc(var(--fs) * 2.1 + 4px); --go-r: 50%;
+  --go-move: rotate(45deg);
+}
+:is(:root[data-cta="dot"] .cta:not([data-look]), .cta[data-look="dot"]).cta--primary {
+  --bg: var(--k-brand); --fg: var(--k-brand-ink); --bd: var(--k-brand);
+  --hbg: color-mix(in srgb, var(--k-brand) 82%, #000); --hbd: var(--hbg);
+  --go-bg: var(--sun); --go-fg: #12201f;
+}
+:is(:root[data-cta="dot"] .cta:not([data-look]), .cta[data-look="dot"]).cta--secondary {
+  --fg: var(--k); --bd: var(--k-line); --hbd: var(--k);
+  --go-bg: color-mix(in srgb, var(--k) 10%, transparent); --go-hbg: var(--sun); --go-fg: currentColor;
+}
+
+/* ---------- D: Editorial square ---------- */
+:is(:root[data-cta="square"] .cta:not([data-look]), .cta[data-look="square"]) {
+  --r: 6px; --go-display: inline-grid; --go-move: translate(3px, -3px); --press: 1px;
+}
+:is(:root[data-cta="square"] .cta:not([data-look]), .cta[data-look="square"]).cta--primary {
+  --bg: var(--k); --fg: var(--k-inv); --bd: var(--k);
+  --hbg: var(--sun); --hfg: var(--sun-ink); --hbd: var(--sun);
+}
+:is(:root[data-cta="square"] .cta:not([data-look]), .cta[data-look="square"]).cta--secondary {
+  --fg: var(--k); --bd: var(--k); --hbg: var(--k); --hfg: var(--k-inv);
+}
+
+/* ---------- E: Raised ---------- */
+:is(:root[data-cta="raised"] .cta:not([data-look]), .cta[data-look="raised"]) {
+  --r: 12px; --bw: 2px; --bd: var(--k); --lift: -2px; --press: 3px;
+  --sh: 0 4px 0 var(--k); --hsh: 0 6px 0 var(--k); --ash: 0 1px 0 var(--k);
+}
+:is(:root[data-cta="raised"] .cta:not([data-look]), .cta[data-look="raised"]).cta--primary { --bg: var(--sun); --fg: var(--sun-ink); --hbg: var(--sun-hi); }
+:is(:root[data-cta="raised"] .cta:not([data-look]), .cta[data-look="raised"]).cta--secondary { --bg: var(--k-inv); --fg: var(--k); }
+
+/* ---------- F: Colour sweep ---------- */
+:is(:root[data-cta="sweep"] .cta:not([data-look]), .cta[data-look="sweep"]) {
+  --r: 999px; --go-display: inline-grid; --go-move: translateX(3px) rotate(45deg);
+  --sweep: var(--sun); --hfg: var(--sun-ink); --hbd: var(--sun);
+}
+:is(:root[data-cta="sweep"] .cta:not([data-look]), .cta[data-look="sweep"]).cta--primary { --bg: var(--k-brand); --fg: var(--k-brand-ink); --bd: var(--k-brand); }
+:is(:root[data-cta="sweep"] .cta:not([data-look]), .cta[data-look="sweep"]).cta--secondary { --fg: var(--k); --bd: var(--k-line); }

@@ -12,6 +12,7 @@ import "./v2.css";
 import "./intro.css";
 import "./type.css";
 import "./glass.css";
+import "./cta.css";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Dock from "@/components/Dock";
@@ -22,6 +23,7 @@ import SmoothScroll from "@/components/fx/SmoothScroll";
 import Intro from "@/components/Intro";
 import Glass from "@/components/Glass";
 import { INTRO_SEEN } from "@/lib/intro";
+import { CTA_LOOK, CTA_TRY_KEY } from "@/lib/cta";
 import { baseOpenGraph, NOTE_KEY, site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -84,7 +86,7 @@ const organizationJsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     // The inline script below and components/Motion.tsx add classes to <html> before React hydrates.
-    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang="en" data-scroll-behavior="smooth" data-cta={CTA_LOOK} suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{
@@ -97,6 +99,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             __html: `try{var q=new URLSearchParams(location.search).get("intro");if(q==="1"||(q!=="0"&&!sessionStorage.getItem("${INTRO_SEEN}")&&!matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("intro-on")}catch(e){}`,
           }}
         />
+        {/* Development only: the button look being tried in the lab (/lab/cta) shows on every page. */}
+        {process.env.NODE_ENV !== "production" && (
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `try{var c=localStorage.getItem("${CTA_TRY_KEY}");if(c)document.documentElement.dataset.cta=c}catch(e){}`,
+            }}
+          />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { WhatsApp } from "./Icons";
-import TextRoll from "./fx/TextRoll";
 import { whatsappHref } from "@/lib/site";
+import Cta from "@/components/Cta";
 
 export default function CtaBand({
   title = "Tell us what you want to build.",
@@ -22,10 +21,8 @@ export default function CtaBand({
           <p className="lead" style={{ marginTop: 20 }}>{text}</p>
         </div>
         <div className="cta-band__actions">
-          <Link className="btn btn--primary btn--lg roll-host" href={topic ? `/contact?topic=${topic}` : "/contact"}><TextRoll>Start a project</TextRoll></Link>
-          <a className="btn btn--ghost-light roll-host" href={whatsapp} target="_blank" rel="noopener">
-            <WhatsApp className="ico" /> <TextRoll>WhatsApp us</TextRoll>
-          </a>
+          <Cta href={topic ? `/contact?topic=${topic}` : "/contact"} size="lg" dark>Start a project</Cta>
+          <Cta href={whatsapp} kind="secondary" size="lg" dark external icon={<WhatsApp className="ico" />} arrow={false}>WhatsApp us</Cta>
         </div>
       </div>
     </section>

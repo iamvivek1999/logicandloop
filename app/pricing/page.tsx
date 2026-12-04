@@ -3,10 +3,11 @@ import CtaBand from "@/components/CtaBand";
 import Faq from "@/components/fx/Faq";
 import { HoursCalc } from "@/components/HomeParts";
 import { baseOpenGraph, bookingHref, bookingReady, site } from "@/lib/site";
-import { ArrowButton, HeroV2 } from "@/components/v2/parts";
+import { HeroV2 } from "@/components/v2/parts";
 import { CheckListV2, RowTable, SectionV2, type IconName } from "@/components/v2/kit";
 import "@/app/zen.css";
 import "@/app/v2-pages-b.css";
+import Cta from "@/components/Cta";
 
 const description =
   "How Logic & Loop prices its work: fixed-scope projects, monthly plans, a pay-on-results Minute One pilot and per-drive or yearly talent assessment. A written scope and a clear price before any work starts.";
@@ -114,8 +115,8 @@ function NewBody() {
               <p className="v2x-tier__for">{t.for}</p>
               <p className="v2x-tier__price">{t.price}<small>{t.note}</small></p>
               <CheckListV2 items={t.items} />
-              <div className={`v2x-tier__cta${t.pop ? "" : " v2x-ab-line"}`}>
-                <ArrowButton href={t.href} tone={t.pop ? "dark" : "light"}>{t.cta}</ArrowButton>
+              <div className="v2x-tier__cta">
+                <Cta href={t.href} kind={t.pop ? "primary" : "secondary"}>{t.cta}</Cta>
               </div>
             </article>
           ))}
@@ -134,7 +135,7 @@ function NewBody() {
             <h2 id="startups-h" className="v2-serif v2-s__h">Early-stage? Start with a free architecture review.</h2>
             <p>We review your plan, tell you what to build first and what to skip, and quote a fixed-price MVP if you want us to build it.</p>
           </div>
-          <ArrowButton href="/contact?topic=mvp-for-startups" tone="light">Apply for a review</ArrowButton>
+          <Cta href="/contact?topic=mvp-for-startups" dark>Apply for a review</Cta>
         </div>
       </SectionV2>
 

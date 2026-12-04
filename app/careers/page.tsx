@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
 import CareersExplorer from "@/components/CareersExplorer";
 import Photo from "@/components/Photo";
 import { openRoles, talentPool } from "@/lib/careers";
 import { baseOpenGraph, site } from "@/lib/site";
-import { ArrowUR, HeroV2 } from "@/components/v2/parts";
+import { HeroV2 } from "@/components/v2/parts";
 import { SectionV2, SplitV2, StepsV2 } from "@/components/v2/kit";
 import "@/app/v2-pages-b.css";
+import Cta from "@/components/Cta";
 
 const description =
   "Careers at Logic & Loop: engineering, AI and data, design, delivery, talent assessment, growth and early careers. See the teams we hire for and join the talent pool.";
@@ -51,16 +51,6 @@ export default function Careers() {
   );
 }
 
-/** The arrow button as a plain link, for in-page anchors and the talent-pool email. */
-function PlainArrow({ href, children, tone = "dark" }: { href: string; children: ReactNode; tone?: "dark" | "light" }) {
-  return (
-    <a className={`v2-ab v2-ab--${tone}`} href={href}>
-      <span className="v2-ab__label">{children}</span>
-      <span className="v2-ab__go"><ArrowUR /></span>
-    </a>
-  );
-}
-
 /* New header and body, the industries-style redesign. */
 function NewHead({ open }: { open: number }) {
   return (
@@ -74,11 +64,11 @@ function NewHead({ open }: { open: number }) {
       <div className="v2-hero__actions">
         {open ? (
           <>
-            <PlainArrow href="#roles">{`See ${open} open ${open === 1 ? "role" : "roles"}`}</PlainArrow>
-            <a className="v2-hero__alt" href={talentPool()}>Join the talent pool</a>
+            <Cta href="#roles">{`See ${open} open ${open === 1 ? "role" : "roles"}`}</Cta>
+            <Cta href={talentPool()} kind="secondary">Join the talent pool</Cta>
           </>
         ) : (
-          <PlainArrow href={talentPool()}>Join the talent pool</PlainArrow>
+          <Cta href={talentPool()}>Join the talent pool</Cta>
         )}
       </div>
     </HeroV2>
@@ -124,7 +114,7 @@ function NewRoles({ open }: { open: number }) {
   ) : (
     <SectionV2 id="roles" tone="sage" title="We’re not hiring right now." intro="There are no open roles at the moment. We’re always glad to meet good people, though: join the talent pool and we’ll write to you when a role opens that fits.">
       <div className="v2x-none">
-        <div className="v2x-actions"><PlainArrow href={talentPool()}>Join the talent pool</PlainArrow></div>
+        <div className="v2x-actions"><Cta href={talentPool()}>Join the talent pool</Cta></div>
       </div>
     </SectionV2>
   );
@@ -136,7 +126,7 @@ function NewEarly() {
     <SectionV2 id="early">
       <SplitV2 kicker="Early careers" title="Start your career on real work." media={<Photo name="friends-campus" sizes="(max-width: 900px) 100vw, 46vw" />}>
         <p>Six-month internships in engineering and design, with a senior mentor, code review on everything you ship, and a clear path to a full-time role.</p>
-        <div><PlainArrow href={talentPool()}>Join the talent pool</PlainArrow></div>
+        <div><Cta href={talentPool()}>Join the talent pool</Cta></div>
       </SplitV2>
     </SectionV2>
   );

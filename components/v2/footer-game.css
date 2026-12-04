@@ -1,6 +1,6 @@
 /* Styles for the parked tic-tac-toe footer (components/v2/FooterV2.tsx).
    Not on the site: imported only by FooterV2, which nothing renders yet.
-   Uses tokens and .v2-ab from app/v2.css. */
+   Uses tokens from app/v2.css; the button is a <Cta> (app/cta.css). */
 @keyframes v2-rise { from { opacity: 0; transform: translateY(8px); } }
 /* ---------- Footer ---------- */
 .footer.v2-foot { background: var(--v2-night); color: #e9ebe7; padding: clamp(72px, 9vw, 120px) 0 28px; }
@@ -32,7 +32,7 @@
 .v2-ff input { padding: 15px 16px; background: #1d1e1c; border: 1px solid transparent; color: #fff; font-size: 0.95rem; outline: none; transition: border-color .2s; }
 .v2-ff input:focus { border-color: #5c645d; }
 .v2-ff input::placeholder { color: #7d827b; }
-.v2-ff .v2-ab { justify-self: start; margin-top: 14px; }
+.v2-ff .cta { justify-self: start; margin-top: 14px; }
 .v2-ff__honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .v2-ff__note { display: flex; align-items: center; gap: 8px; font-size: 0.76rem; color: #8d928b; }
 .v2-ff__note b { color: #fff; }

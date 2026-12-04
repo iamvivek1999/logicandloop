@@ -36,7 +36,7 @@
 .v2x-home-badge { display: inline-block; padding: 5px 10px; background: var(--v2-mint); font: 600 .78rem var(--sans); color: var(--v2-link); }
 .v2x-home-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .v2x-home-chips span { padding: 5px 9px; border: 1px solid var(--v2-line); font: 600 .78rem var(--sans); color: var(--v2-ink-2); background: #fff; }
-.v2x-home-prods .v2-split__body .v2-ab { margin-top: 22px; }
+.v2x-home-prods .v2-split__body .cta { margin-top: 22px; }
 .v2x-home-prods .v2-split__media a { display: block; }
 .v2x-home-prods .v2-split__media .photo--cover { box-shadow: 0 30px 60px -36px rgba(20, 40, 30, .45); }
 
@@ -66,9 +66,6 @@
 
 /* Closing call to action on night. */
 .v2x-home-close { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px; }
-.v2x-home-wa { display: inline-flex; align-items: center; gap: 8px; font: 500 .95rem var(--sans); color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(255, 255, 255, .4); }
-.v2x-home-wa:hover { text-decoration-color: #fff; }
-.v2x-home-wa .ico { width: 18px; height: 18px; flex: none; }
 
 /* Home: the old closing block, set in the new type (app/page.tsx). */
 .closing--v2 .kicker { padding: 0; background: none; border-radius: 0; font: 600 .78rem var(--sans); letter-spacing: .09em; text-transform: uppercase; color: var(--v2-muted); }

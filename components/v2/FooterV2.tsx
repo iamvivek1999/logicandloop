@@ -6,8 +6,8 @@ import { industries } from "@/lib/industries";
 import { site, whatsappHref } from "@/lib/site";
 import TicTacToe from "./TicTacToe";
 import FooterForm from "./FooterForm";
-import { ArrowButton } from "./parts";
 import "./footer-game.css";
+import Cta from "@/components/Cta";
 
 // Parked: the tic-tac-toe footer is not used on the site. To bring it back,
 // render <FooterV2 /> from components/Footer.tsx.
@@ -21,7 +21,7 @@ export default function FooterV2() {
       <div className="wrap">
         <div className="v2-foot__top">
           <h2 className="v2-serif">Something not working the way it should? We can fix that.</h2>
-          <ArrowButton href="/contact" tone="light" analytics="contact_click">Tell us what&rsquo;s broken</ArrowButton>
+          <Cta href="/contact" analytics="contact_click" dark>Tell us what&rsquo;s broken</Cta>
         </div>
 
         <div className="v2-foot__grid">

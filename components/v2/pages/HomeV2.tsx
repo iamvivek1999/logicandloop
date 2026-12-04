@@ -11,11 +11,12 @@ import HeroLoop from "@/components/home/HeroLoop";
 import { run } from "@/components/home/sections";
 import Photo, { Cover, type PhotoName } from "@/components/Photo";
 import { WhatsApp } from "@/components/Icons";
-import { ArrowButton, ArrowUR, IndustryTable } from "@/components/v2/parts";
+import { ArrowUR, IndustryTable } from "@/components/v2/parts";
 import { IconV2, PhotoCards, RowTable, SectionV2, SplitV2, StatsV2, StepsV2, type IconName } from "@/components/v2/kit";
 import { groups, servicesIn } from "@/lib/services";
 import { bookingHref, whatsappHref } from "@/lib/site";
 import "@/app/v2-home.css";
+import Cta from "@/components/Cta";
 
 const pledges = [
   { n: "1 working day", p: "to reply to every enquiry, by a person" },
@@ -172,7 +173,7 @@ export function ProductsV2() {
           <p className="v2x-home-badge">Founding pilots open</p>
           <p>Replies on WhatsApp within a minute, answers routine questions, qualifies the lead and books a site visit, consultation, counselling call, demo or discovery call.</p>
           <p className="v2x-home-chips"><span>Real estate</span><span>Clinics</span><span>Education</span><span>Startups</span><span>Services</span></p>
-          <ArrowButton href="/products/minute-one">Get a free lead-response audit</ArrowButton>
+          <Cta href="/products/minute-one">Get a free lead-response audit</Cta>
         </SplitV2>
         <SplitV2
           flip
@@ -183,7 +184,7 @@ export function ProductsV2() {
           <p className="v2x-home-badge">Early access</p>
           <p>Your own crew of agents connected to your tools, with permissions, approvals and an audit trail for every important action.</p>
           <p className="v2x-home-chips"><span>Operations</span><span>Sales</span><span>Support</span><span>Reporting</span></p>
-          <ArrowButton href="/products/loop-os">Join early access</ArrowButton>
+          <Cta href="/products/loop-os">Join early access</Cta>
         </SplitV2>
       </div>
       <p className="v2x-home-note">Need something specific? <Link href="/services">Explore custom systems for your workflow</Link></p>
@@ -269,10 +270,8 @@ export function ClosingV2() {
       intro="Your team is too good to spend the day on busywork. A 30-minute call is enough to tell you whether we’re the right team, what it would take and roughly what it would cost."
     >
       <div className="v2x-home-close">
-        <ArrowButton href={bookingHref} tone="light" analytics="booking_click">Book a 30-minute call</ArrowButton>
-        <a className="v2x-home-wa" href={whatsappHref()} target="_blank" rel="noopener" data-analytics="whatsapp_click">
-          <WhatsApp className="ico" /> WhatsApp us
-        </a>
+        <Cta href={bookingHref} analytics="booking_click" dark>Book a 30-minute call</Cta>
+        <Cta href={whatsappHref()} kind="secondary" dark external icon={<WhatsApp className="ico" />} arrow={false} analytics="whatsapp_click">WhatsApp us</Cta>
       </div>
     </SectionV2>
   );

@@ -6,9 +6,10 @@ import Faq from "@/components/fx/Faq";
 import { industries, industryBySlug } from "@/lib/industries";
 import { serviceBySlug } from "@/lib/services";
 import { baseOpenGraph, site } from "@/lib/site";
-import { ArrowButton, CtaSlim, HeroV2 } from "@/components/v2/parts";
+import { CtaSlim, HeroV2 } from "@/components/v2/parts";
 import { CheckListV2, RowTable, SectionV2, SplitV2, StepsV2 } from "@/components/v2/kit";
 import type { Industry } from "@/lib/industries";
+import Cta from "@/components/Cta";
 
 export const dynamicParams = false;
 
@@ -88,7 +89,7 @@ function NewBody({ ind }: { ind: Industry }) {
       <SectionV2 tone="sage" id="flow">
         <SplitV2 kicker="How it runs with Minute One" title="From first message to a booked next step." media={<Chat ind={ind} />}>
           <CheckListV2 items={ind.wins} />
-          <ArrowButton href="/products/minute-one">See Minute One</ArrowButton>
+          <Cta href="/products/minute-one">See Minute One</Cta>
         </SplitV2>
       </SectionV2>
 

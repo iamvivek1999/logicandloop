@@ -49,12 +49,9 @@ html:not([data-nav-on]):has(main > .hh:first-child) .snav {
 .snav__search:hover, .snav__l:hover, .snav__l.is-open { background: var(--g-hover); color: var(--g-ink); }
 .snav__menu { background: var(--g-hover); color: var(--g-ink); }
 
-/* Over dark: a white logo, and the dark "Let's talk" button turns light so it stays visible. */
+/* Over dark: a white logo (the "Let's talk" button turns light in app/cta.css). */
 html[data-nav-on="dark"] .snav__brand svg,
 html:not([data-nav-on]):has(main > .hh:first-child) .snav__brand svg { filter: brightness(0) invert(1); }
-html[data-nav-on="dark"] .snav__cta,
-html:not([data-nav-on]):has(main > .hh:first-child) .snav__cta { background: rgba(255, 255, 255, .92); color: #12201f !important; }
-html[data-nav-on="dark"] .snav__cta:hover { background: #fff; }
 
 /* The dropdown panels stay mostly solid so the long lists read easily. */
 .snav__mega {

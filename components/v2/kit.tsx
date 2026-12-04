@@ -3,7 +3,7 @@
  * the same way: SectionV2 (serif heading, white / sage / mist / night band),
  * RowTable (icon, serif name, blue tags, chips, arrow), PhotoCards (dark photo
  * cards with "View more"), StepsV2, StatsV2, SplitV2, CheckListV2 and ProseV2.
- * Styles: app/v2.css, "Kit". Use with HeroV2, CtaSlim and ArrowButton from ./parts.
+ * Styles: app/v2.css, "Kit". Use with HeroV2 and CtaSlim from ./parts, and Cta from components/Cta.tsx.
  */
 import Link from "next/link";
 import type { ReactNode } from "react";

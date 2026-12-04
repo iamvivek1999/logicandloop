@@ -8,6 +8,7 @@ import { Logo } from "./Icons";
 import { groups, services, servicesIn } from "@/lib/services";
 import { industries } from "@/lib/industries";
 import { bookingHref, bookingReady } from "@/lib/site";
+import Cta from "@/components/Cta";
 
 const links = [
   { href: "/products/minute-one", label: "Minute One" },
@@ -35,7 +36,6 @@ const pages = [
 ];
 const index = [...pages, ...industries.map((i) => ({ label: i.name, hint: i.short, href: `/industries/${i.slug}`, kind: "Industry" })), ...services.map((s) => ({ label: s.name, hint: s.short, href: `/services/${s.slug}`, kind: "Service" }))];
 
-const ext = bookingReady ? { target: "_blank", rel: "noopener" } : {};
 const I = {
   search: <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>,
   menu: <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16" /></svg>,
@@ -123,7 +123,7 @@ export default function Nav() {
         </nav>
         <div className="snav__pill snav__end">
           <button className="snav__search snav__search--icon" onClick={() => setFind(true)} aria-label="Search the site">{I.search}</button>
-          <a className="snav__cta snav__cta--go" href={bookingHref} data-analytics="booking_click" {...ext}>Let&rsquo;s talk <span aria-hidden="true">{I.arrow}</span></a>
+          <Cta className="snav__cta" href={bookingHref} size="sm" external={bookingReady} analytics="booking_click">Let&rsquo;s talk</Cta>
           <button className="snav__menu" aria-label={sheet ? "Close menu" : "Open menu"} aria-expanded={sheet} aria-controls="snav-sheet" onClick={() => setSheet((s) => !s)}>{sheet ? I.close : I.menu}</button>
         </div>
         <AnimatePresence>
@@ -166,7 +166,7 @@ export default function Nav() {
             {[{ href: "/services", label: "Services" }, { href: "/industries", label: "Industries" }, ...links, { href: "/pricing", label: "Pricing" }, { href: "/faq", label: "FAQ" }].map((l) => (
               <Link key={l.href} href={l.href} aria-current={current(l.href) ? "page" : undefined}>{l.label}</Link>
             ))}
-            <a className="snav__cta snav__cta--wide" href={bookingHref} data-analytics="booking_click" {...ext}>Book a 30-minute call</a>
+            <Cta className="snav__cta snav__cta--wide" href={bookingHref} external={bookingReady} analytics="booking_click">Book a 30-minute call</Cta>
           </nav>
         )}
       </header>
