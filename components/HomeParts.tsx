@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import SlidingNumber from "@/components/fx/SlidingNumber";
 import { Logo } from "@/components/Icons";
 import { groups, servicesIn } from "@/lib/services";
-import TextRoll from "@/components/fx/TextRoll";
+import Cta from "@/components/Cta";
 
 /* Interactive pieces of the home page (app/page.tsx). Styles: "Home page blocks" in globals.css. */
 
@@ -226,7 +226,7 @@ export function HoursCalc() {
         </div>
         <p className="calc__recommendation">Your likely starting point: <b>{selectedTask.service}</b>.</p>
         <div className="calc__actions">
-          <Link className="btn btn--light btn--sm roll-host" href={selectedTask.href}><TextRoll>{`Explore ${selectedTask.service}`}</TextRoll></Link>
+          <Cta href={selectedTask.href} size="sm" dark>{`Explore ${selectedTask.service}`}</Cta>
           <button type="button" className="calc__copy" onClick={copyResult}>{copied ? "Copied" : "Copy estimate"}</button>
         </div>
         <p className="calc__note">

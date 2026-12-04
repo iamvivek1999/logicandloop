@@ -20,8 +20,6 @@ main:has(> .hh:first-child) { padding-top: 0; }
 .hh__h { margin-top: 18px; max-width: 13em; font-size: clamp(2.4rem, 1.4rem + 3.2vw, 4rem); color: var(--hh-ink); }
 .hh__p { margin: 20px 0 30px; max-width: 34em; font-size: 1.12rem; line-height: 1.6; color: var(--hh-muted); }
 .hh__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
-.hh__alt { font: 500 .95rem var(--sans); color: var(--hh-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }
-.hh__alt:hover { text-decoration-color: currentColor; }
 
 /* On a phone the wash covers the whole photo, so the text stays readable. */
 @media (max-width: 860px) {

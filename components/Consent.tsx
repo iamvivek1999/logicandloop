@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import Cta from "@/components/Cta";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 const KEY = "ll-consent";
@@ -75,8 +76,8 @@ export default function Consent() {
           We&rsquo;d like to use Google Analytics to see which pages are useful. It sets cookies only if you say yes. Everything on the site works either way.
         </p>
         <div className="consent__actions">
-          <button className="btn btn--outline btn--sm" onClick={() => decide("denied")}>Reject</button>
-          <button className="btn btn--primary btn--sm" onClick={() => decide("granted")}>Accept</button>
+          <Cta kind="secondary" size="sm" arrow={false} onClick={() => decide("denied")}>Reject</Cta>
+          <Cta size="sm" arrow={false} onClick={() => decide("granted")}>Accept</Cta>
         </div>
       </section>
     </>

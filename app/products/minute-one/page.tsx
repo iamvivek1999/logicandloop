@@ -4,10 +4,11 @@ import { baseOpenGraph, whatsappHref } from "@/lib/site";
 import Faq from "@/components/fx/Faq";
 import { industries } from "@/lib/industries";
 import MinuteStory from "@/components/v2/MinuteStory";
-import { ArrowButton, HeroV2 } from "@/components/v2/parts";
+import { HeroV2 } from "@/components/v2/parts";
 import { CheckListV2, PhotoCards, SectionV2, SplitV2, StatsV2, StepsV2 } from "@/components/v2/kit";
 import "@/app/zen.css";
 import "@/app/v2-pages-c.css";
+import Cta from "@/components/Cta";
 
 const description =
   "Minute One replies to new enquiries on WhatsApp within a minute, answers routine questions, qualifies leads and books the next step for growing teams.";
@@ -207,7 +208,7 @@ function NewPilot() {
         </div>
         <div>
           <CheckListV2 items={pilotIncludes} />
-          <div className="v2x-offer__go"><ArrowButton href="/contact?topic=minute-one" tone="light">Apply for a pilot slot</ArrowButton></div>
+          <div className="v2x-offer__go"><Cta href="/contact?topic=minute-one" dark>Apply for a pilot slot</Cta></div>
         </div>
       </div>
     </SectionV2>

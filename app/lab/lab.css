@@ -1,0 +1,20 @@
+/* Design lab (development only) */
+.lab-cta { padding-block: 140px 96px; }
+.lab-cta__head { max-width: 760px; display: grid; gap: 14px; margin-bottom: 40px; }
+.lab-cta__head h1 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.2rem); line-height: 1.05; margin: 0; }
+.lab-cta__head p { margin: 0; color: var(--v2-text, #3d4842); line-height: 1.55; }
+.lab-cta__head code { font-size: .9em; background: var(--v2-sage-2, #eef3ed); padding: 1px 6px; border-radius: 4px; }
+.lab-cta__kicker { font: 600 13px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--v2-link, #1b5650) !important; }
+.lab-cta__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr)); gap: 24px; }
+.lab-cta__card { border: 1px solid var(--v2-line, #dfe3dc); background: #fff; display: grid; scroll-margin-top: 100px; }
+.lab-cta__meta { padding: 20px 22px 0; display: grid; gap: 6px; justify-items: start; }
+.lab-cta__meta h2 { font: 650 1.15rem var(--sans); margin: 0; display: flex; align-items: center; gap: 10px; }
+.lab-cta__meta p { margin: 0; color: var(--v2-muted, #56625a); font-size: .92rem; line-height: 1.5; }
+.lab-cta__live { font: 700 11px var(--sans); text-transform: uppercase; letter-spacing: .08em; background: var(--v2-mint, #d3eadb); color: #1d2620; padding: 3px 8px; border-radius: 99px; }
+.lab-cta__light, .lab-cta__dark { padding: 26px 22px; display: grid; gap: 16px; }
+.lab-cta__light { background: var(--v2-sage-2, #eef3ed); margin-top: 18px; }
+.lab-cta__dark { background: linear-gradient(rgba(12, 22, 18, .72), rgba(12, 22, 18, .72)), url("/images/city-window.webp") center / cover; }
+.lab-cta__row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.lab-cta__try { font: 600 13px var(--sans); padding: 6px 12px; border-radius: 99px; border: 1px solid var(--v2-line, #dfe3dc); background: #fff; color: #1d2620; cursor: pointer; margin-top: 4px; }
+.lab-cta__try[aria-pressed="true"] { background: #1d2620; color: #fff; border-color: #1d2620; }
+.lab-cta__trying { padding: 10px 14px; background: #fff6df; border: 1px solid #f0ab16; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }

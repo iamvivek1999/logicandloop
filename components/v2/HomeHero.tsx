@@ -8,14 +8,13 @@
  * motion get the first photo and the strip, both still. Styles: app/home-hero.css.
  */
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import useCalm from "@/components/fx/useCalm";
 import { Logo } from "@/components/Icons";
-import { ArrowButton } from "@/components/v2/parts";
 import { bookingHref } from "@/lib/site";
 import "@/app/home-hero.css";
 import "@/app/home-scroll.css";
+import Cta from "@/components/Cta";
 
 const photos = ["team-laptops", "pair-coding", "team-whiteboard", "city-window", "workflow-automation", "analytics-dashboard", "young-team-walking"] as const;
 const EVERY = 5000; // ms each photo stays on screen
@@ -51,8 +50,8 @@ export default function HomeHero() {
         <h1 className="v2-serif hh__h">Software and AI agents that run your routine work.</h1>
         <p className="hh__p">We design, build and run the systems your operations depend on, with one accountable team from the first call to launch.</p>
         <div className="hh__actions">
-          <ArrowButton href={bookingHref} tone="light" analytics="booking_click">Book a 30-minute call</ArrowButton>
-          <Link className="hh__alt" href="/services">Browse 20+ services</Link>
+          <Cta href={bookingHref} analytics="booking_click" dark>Book a 30-minute call</Cta>
+          <Cta href="/services" kind="secondary" dark>Browse 20+ services</Cta>
         </div>
       </div>
       <div className="hh__mq" aria-hidden="true">

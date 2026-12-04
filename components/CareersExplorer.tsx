@@ -3,8 +3,8 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Search } from "./Icons";
-import TextRoll from "./fx/TextRoll";
 import { domainName, domains, locations, openRoles, talentPool, type DomainId, type Level } from "@/lib/careers";
+import Cta from "@/components/Cta";
 
 // Only roles that are actually hiring are listed (set `open: true` in lib/careers.ts).
 const roles = openRoles();
@@ -157,9 +157,7 @@ export default function CareersExplorer() {
                 </>
               ) : null}
               <div className="jd__actions">
-                <a className="btn btn--primary roll-host" href={talentPool(role)}>
-                  <TextRoll>Apply for this role</TextRoll>
-                </a>
+                <Cta href={talentPool(role)}>Apply for this role</Cta>
                 <button className="link-draw" onClick={() => pick(null)}>Back to all roles</button>
               </div>
             </div>

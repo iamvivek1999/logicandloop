@@ -3,10 +3,11 @@ import { baseOpenGraph } from "@/lib/site";
 import CtaBand from "@/components/CtaBand";
 import LoopStage from "@/components/scenes/LoopStage";
 import Faq from "@/components/fx/Faq";
-import { ArrowButton, HeroV2 } from "@/components/v2/parts";
+import { HeroV2 } from "@/components/v2/parts";
 import { CheckListV2, RowTable, SectionV2, StatsV2, StepsV2, type IconName } from "@/components/v2/kit";
 import "@/app/zen.css";
 import "@/app/v2-pages-c.css";
+import Cta from "@/components/Cta";
 
 const description =
   "Loop OS gives your team a crew of AI agents and the harness that runs them safely on your tools and data. Licensed per team, in our cloud or yours.";
@@ -138,7 +139,7 @@ function NewBody() {
               <p className="v2x-plan__for">{p.who}</p>
               <p className="v2x-plan__price v2-serif">Quote per team<small>{p.name === "Self-hosted" ? "annual licence with updates" : "during early access"}</small></p>
               <CheckListV2 items={p.items} />
-              <div className="v2x-plan__go"><ArrowButton href="/contact?topic=loop-os">{p.cta}</ArrowButton></div>
+              <div className="v2x-plan__go"><Cta href="/contact?topic=loop-os">{p.cta}</Cta></div>
             </article>
           ))}
         </div>

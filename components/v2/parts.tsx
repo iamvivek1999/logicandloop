@@ -1,5 +1,5 @@
 /**
- * Building blocks of the inspiration-based redesign: the arrow button, the
+ * Building blocks of the inspiration-based redesign: the
  * slim brick-red call-to-action banner, the sage page hero and the industries
  * table and cards. All styles live in app/v2.css under the `v2-` prefix.
  */
@@ -8,27 +8,13 @@ import type { ReactNode } from "react";
 import Photo, { Cover, hasCover, type PhotoName } from "@/components/Photo";
 import { industries } from "@/lib/industries";
 import { serviceBySlug } from "@/lib/services";
+import Cta from "@/components/Cta";
 
 export const ArrowUR = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M7 17 17 7M8 7h9v9" />
   </svg>
 );
-
-/** The label-plus-mint-square button used across the new design. */
-export function ArrowButton({ href, children, tone = "dark", external = false, analytics }: { href: string; children: ReactNode; tone?: "dark" | "light"; external?: boolean; analytics?: string }) {
-  const cls = `v2-ab v2-ab--${tone}`;
-  const inner = (
-    <>
-      <span className="v2-ab__label">{children}</span>
-      <span className="v2-ab__go"><ArrowUR /></span>
-    </>
-  );
-  if (external || href.startsWith("http")) {
-    return <a className={cls} href={href} target="_blank" rel="noopener" data-analytics={analytics}>{inner}</a>;
-  }
-  return <Link className={cls} href={href} data-analytics={analytics}>{inner}</Link>;
-}
 
 /** The slim version: small photo on the left, one line, one button. */
 export function CtaSlim({
@@ -49,7 +35,7 @@ export function CtaSlim({
             <h2 className="v2-serif">{title}</h2>
             <p>{text}</p>
           </div>
-          <ArrowButton href="/contact" analytics="contact_click">Start with your workflow</ArrowButton>
+          <Cta href="/contact" analytics="contact_click" dark>Start with your workflow</Cta>
         </div>
       </div>
     </section>
@@ -110,9 +96,9 @@ export function HeroV2({
           {intro && <p className="v2-hero__p">{intro}</p>}
           {(cta || secondary) && (
             <div className="v2-hero__actions">
-              {cta && ctaHref && <ArrowButton href={ctaHref} analytics="contact_click">{cta}</ArrowButton>}
+              {cta && ctaHref && <Cta href={ctaHref} analytics="contact_click">{cta}</Cta>}
               {secondary && (
-                <a className="v2-hero__alt" href={secondary.href} {...(secondary.external ? { target: "_blank", rel: "noopener" } : {})}>{secondary.label}</a>
+                <Cta href={secondary.href} kind="secondary" external={secondary.external}>{secondary.label}</Cta>
               )}
             </div>
           )}

@@ -6,6 +6,7 @@ import { validateContact, type ContactErrors } from "@/lib/contact";
 import { site, whatsappHref } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { Check } from "./Icons";
+import Cta from "@/components/Cta";
 
 /**
  * "Book a call" while no booking calendar is connected: an interactive month
@@ -121,7 +122,7 @@ export default function BookCall() {
           <Check />
           <p className="zw-q">Requested: {fmtDay(slot)}, {fmtTime(slot)}.</p>
           <p className="zw-muted">We&rsquo;ll confirm by email {site.replyPromise}, with a video-call link.</p>
-          <a className="z-btn z-btn--line" href={whatsappHref("Hi, I just requested a call.")} target="_blank" rel="noopener">Confirm faster on WhatsApp</a>
+          <Cta href={whatsappHref("Hi, I just requested a call.")} kind="secondary" external>Confirm faster on WhatsApp</Cta>
         </motion.div>
       </div>
     );
@@ -252,7 +253,7 @@ export default function BookCall() {
               {state === "failed" && <p className="zw-err" role="alert" style={{ marginTop: 14 }}>That didn&rsquo;t send. Please try again, or <a href={whatsappHref("Hi, I'd like to book a 30-minute call.")} target="_blank" rel="noopener">book on WhatsApp</a>.</p>}
               <div className="zw-nav">
                 <span className="zw-fine" style={{ margin: 0 }}>Free · no preparation needed</span>
-                <button className="z-btn z-btn--sun" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Request this time"}</button>
+                <Cta type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Request this time"}</Cta>
               </div>
             </motion.form>
           )}

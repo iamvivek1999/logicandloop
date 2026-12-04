@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowButton, HeroV2 } from "@/components/v2/parts";
+import { HeroV2 } from "@/components/v2/parts";
 import "@/app/v2-pages-c.css";
+import Cta from "@/components/Cta";
 
 // A missing page answers with a real 404 status, stays out of search results
 // and points nowhere as canonical.
@@ -28,8 +28,8 @@ function NewHead() {
         stats={[]}
       >
         <div className="v2-hero__actions">
-          <ArrowButton href="/services">Browse services</ArrowButton>
-          <Link className="v2-hero__alt" href="/">Go to the home page</Link>
+          <Cta href="/services">Browse services</Cta>
+          <Cta href="/" kind="secondary">Go to the home page</Cta>
         </div>
       </HeroV2>
     </div>

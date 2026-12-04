@@ -5,11 +5,10 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import useCalm from "@/components/fx/useCalm";
 import HeroArt from "./HeroArt";
-import TextRoll from "@/components/fx/TextRoll";
 import Magnetic from "@/components/fx/Magnetic";
 import { bookingHref, bookingReady } from "@/lib/site";
+import Cta from "@/components/Cta";
 
-const ext = bookingReady ? { target: "_blank", rel: "noopener" } : {};
 const slides = [
   { img: "city-window", tab: "Software engineering", sub: "Web, mobile and the backend underneath", h: ["We write the logic.", "Your business runs the loop."], p: "A technology services company for software engineering, AI and automation. We design, build and run the systems your operations depend on.", href: "/services/web-apps-saas" },
   { img: "team-whiteboard", tab: "AI agents & data", sub: "Agents that answer, read and act", h: ["AI agents that work.", "With a person in the loop."], p: "Agents on WhatsApp, documents and your tools, answering only from what you approve, with an audit trail for every action.", href: "/services/ai-agents-chatbots" },
@@ -62,9 +61,9 @@ export default function HeroLoop() {
           </div>
           <div className="h-hero__cta">
             <Magnetic>
-              <a className="h-btn h-btn--sun roll-host" href={bookingHref} data-analytics="booking_click" {...ext}><TextRoll>Book a 30-minute call</TextRoll></a>
+              <Cta href={bookingHref} size="lg" dark external={bookingReady} analytics="booking_click">Book a 30-minute call</Cta>
             </Magnetic>
-            <Link className="h-btn h-btn--ghost" href="/services">Browse 20+ services</Link>
+            <Cta href="/services" kind="secondary" size="lg" dark>Browse 20+ services</Cta>
           </div>
         </div>
       </div>

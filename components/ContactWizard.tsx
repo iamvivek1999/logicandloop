@@ -7,6 +7,7 @@ import { isTopic, topicLabel, validateContact, type ContactErrors } from "@/lib/
 import { site, whatsappHref } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { Check } from "./Icons";
+import Cta from "@/components/Cta";
 
 /**
  * The enquiry form as three one-tap questions, then where to reply.
@@ -108,7 +109,7 @@ export default function ContactWizard() {
           <Check />
           <p className="zw-q">Thanks, it&rsquo;s with us.</p>
           <p className="zw-muted">We&rsquo;ll reply {site.replyPromise}. If it&rsquo;s urgent, WhatsApp is the fastest way to reach us.</p>
-          <a className="z-btn z-btn--line" href={whatsappHref()} target="_blank" rel="noopener">Message us on WhatsApp</a>
+          <Cta href={whatsappHref()} kind="secondary" external>Message us on WhatsApp</Cta>
         </div>
       </div>
     );
@@ -169,7 +170,7 @@ export default function ContactWizard() {
             {state === "failed" && <p className="zw-err" role="alert" style={{ marginTop: 14 }}>That didn&rsquo;t send. Please try again, or <a href={whatsappHref()} target="_blank" rel="noopener">message us on WhatsApp</a>.</p>}
             <div className="zw-nav">
               <button type="button" className="zw-back" onClick={() => setStep(2)}>← Back</button>
-              <button className="z-btn z-btn--sun" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send"}</button>
+              <Cta type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send"}</Cta>
             </div>
             <p className="zw-fine">We reply {site.replyPromise}. Your details are only used to answer this enquiry.</p>
           </form>

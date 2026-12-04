@@ -5,15 +5,14 @@
 import Link from "next/link";
 import UseCases from "@/components/UseCases";
 import { WhatsApp } from "@/components/Icons";
-import TextRoll from "@/components/fx/TextRoll";
 import ExpandAgents from "@/components/fx/ExpandAgents";
 import ConvergeText from "@/components/fx/ConvergeText";
 import Magnetic from "@/components/fx/Magnetic";
 import ScrollWords from "@/components/fx/ScrollWords";
 import DotField from "@/components/fx/DotField";
 import { bookingHref, bookingReady, whatsappHref } from "@/lib/site";
+import Cta from "@/components/Cta";
 
-const ext = bookingReady ? { target: "_blank", rel: "noopener" } : {};
 
 
 export const run = [
@@ -155,13 +154,9 @@ export function Closing() {
           <p className="lead">Your team is too good to spend the day on busywork. A 30-minute call is enough to tell you whether we&rsquo;re the right team, what it would take and roughly what it would cost.</p>
           <div className="hero__cta closing__cta">
             <Magnetic>
-              <a className="btn btn--primary btn--lg roll-host" href={bookingHref} data-analytics="booking_click" {...ext}>
-                <TextRoll>Book a 30-minute call</TextRoll>
-              </a>
+              <Cta href={bookingHref} size="lg" external={bookingReady} analytics="booking_click">Book a 30-minute call</Cta>
             </Magnetic>
-            <a className="btn btn--quiet roll-host" href={whatsappHref()} target="_blank" rel="noopener" data-analytics="whatsapp_click">
-              <WhatsApp className="ico" /> <TextRoll>WhatsApp us</TextRoll>
-            </a>
+            <Cta href={whatsappHref()} kind="secondary" size="lg" external icon={<WhatsApp className="ico" />} arrow={false} analytics="whatsapp_click">WhatsApp us</Cta>
           </div>
         </div>
       </section>

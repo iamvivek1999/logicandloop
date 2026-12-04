@@ -3,6 +3,7 @@
 /** The footer's two-field enquiry: name and email, sent through /api/contact. */
 import { useState } from "react";
 import { EMAIL_PATTERN } from "@/lib/contact";
+import Cta from "@/components/Cta";
 
 export default function FooterForm() {
   const [state, setState] = useState<"idle" | "sending" | "sent" | "error">("idle");
@@ -49,10 +50,7 @@ export default function FooterForm() {
           <label className="sr-only" htmlFor="ff-email">Your email</label>
           <input id="ff-email" name="email" type="email" placeholder="you@company.com" autoComplete="email" maxLength={254} />
           <input className="v2-ff__honey" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" />
-          <button type="submit" className="v2-ab v2-ab--light" disabled={state === "sending"}>
-            <span className="v2-ab__label">{state === "sending" ? "Sending…" : "Start a conversation"}</span>
-            <span className="v2-ab__go" aria-hidden="true">→</span>
-          </button>
+          <Cta type="submit" dark disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Start a conversation"}</Cta>
           {state === "error" && <p className="v2-ff__err" role="alert">{error}</p>}
           <p className="v2-ff__note">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
