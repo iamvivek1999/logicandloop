@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import ScrollWords from "@/components/fx/ScrollWords";
-import Leaders from "@/components/Leaders";
+// import Leaders from "@/components/Leaders"; // used by the hidden Leadership section
 import CtaBand from "@/components/CtaBand";
 import { groups, servicesIn } from "@/lib/services";
 import { baseOpenGraph, site, whatsappHref } from "@/lib/site";
@@ -82,7 +82,7 @@ function NewBody() {
   );
 }
 
-/** The new sections after the vision band, from leadership to the facts. */
+/** The new sections after the vision band, from the name story to the facts. */
 function NewSections() {
   const facts: { name: string; text: ReactNode }[] = [
     { name: "Name", text: <>Logic &amp; Loop, also written LogicAndLoop</> },
@@ -96,9 +96,11 @@ function NewSections() {
   ];
   return (
     <>
+      {/* Leadership section, hidden for now. To bring it back, uncomment this and the Leaders import.
       <SectionV2 id="leadership" kicker="Leadership" title="The people who answer for the work." intro="Every engagement is led by a founder, from the first call to the weekly numbers.">
         <div className="v2x-leaders"><Leaders /></div>
       </SectionV2>
+      */}
 
       <SectionV2 id="name" tone="sage" align="left" title="We write the logic. Your business runs the loop.">
         <ScrollWords className="v2x-words" text={nameStory} />
