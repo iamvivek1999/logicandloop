@@ -6,7 +6,9 @@ export const site = {
   url: "https://logicandloop.vivekbhange.tech",
   description:
     "Logic & Loop is a technology services company. We engineer web and mobile platforms, AI agents and business automation, and run the systems our clients' operations depend on.",
-  email: "logicandloophq@gmail.com",
+  // Cloudflare Email Routing forwards this address to logicandloophq@gmail.com;
+  // Gmail sends as it through Resend SMTP. Contact-form enquiries go here too.
+  email: "hello@logicandloop.vivekbhange.tech",
   // International format, digits only: 91 + 10-digit number.
   whatsappNumber: "918766008893",
   whatsappMessage: "Hi Logic & Loop, I'd like to talk about a project.",

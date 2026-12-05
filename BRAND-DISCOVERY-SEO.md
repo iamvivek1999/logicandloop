@@ -100,7 +100,7 @@ Company: Logic & Loop
 Website: https://logicandloop.vivekbhange.tech
 Founder: Vivek Bhange
 Founder LinkedIn: https://www.linkedin.com/in/vivek-bhange/
-Email: logicandloophq@gmail.com
+Email: hello@logicandloop.vivekbhange.tech
 Location: India
 ```
 

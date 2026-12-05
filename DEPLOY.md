@@ -40,12 +40,14 @@ Services (all 20 pages) are generated from `lib/services.ts`: edit a service's t
 ## Deploy on Vercel
 1. Push this folder to a GitHub repo (e.g. `logicandloop-web`).
 2. vercel.com → Add New → Project → import the repo. Vercel detects Next.js; leave the defaults → Deploy.
-3. Project → Settings → Domains → add `logicandloop.vivekbhange.tech`, then create the CNAME record Vercel shows at your DNS provider (host `logicandloop`).
+3. Project → Settings → Domains → add `logicandloop.vivekbhange.tech`, then create the DNS record at your DNS provider (host `logicandloop`).
+   Use an **A record** to Vercel's IP (`216.198.79.1`, DNS only), not a CNAME: a CNAME cannot sit beside the MX records that email for this host needs.
    If the old static site already uses this domain, remove it from that project first.
 
 ## Turn on the contact form (once)
 The form posts to the first-party `/api/contact` route, which sends each enquiry
-to `logicandloophq@gmail.com` through Resend. The website does not store
+to `site.email` (`hello@logicandloop.vivekbhange.tech`) through Resend.
+Cloudflare Email Routing forwards hello@ to `logicandloophq@gmail.com`. The website does not store
 enquiries in a database. Resend keeps delivery/event logs according to its
 account settings, and the email arrives in the configured inbox.
 
@@ -58,6 +60,13 @@ account settings, and the email arrives in the configured inbox.
 
 If `RESEND_API_KEY` is missing, the form intentionally reports a configuration
 error instead of pretending the message was delivered.
+
+## Team email (hello@)
+- **Receiving:** Cloudflare → vivekbhange.tech → Email Routing. Subdomain `logicandloop` is enabled
+  and the address `hello@logicandloop.vivekbhange.tech` forwards to `logicandloophq@gmail.com`.
+- **Sending:** Gmail → Settings → Accounts and Import → Send mail as hello@, through
+  `smtp.resend.com`, port 465 (SSL), username `resend`, password a Resend API key named `gmail-smtp`.
+- Leave Resend's `send.logicandloop` MX record in place; Resend needs it for bounces.
 
 ### Rate limit
 Each visitor can send five enquiries every ten minutes. In production the count
