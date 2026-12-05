@@ -49,7 +49,7 @@ function NewHead() {
     <HeroV2
       crumbs={[{ href: "/", label: "Home" }, { label: "FAQ" }]}
       title="Questions people ask before the first call."
-      intro={<>Anything else, ask on WhatsApp or the <Link href="/contact">contact form</Link>. A person replies {site.replyPromise}.</>}
+      intro={<>Anything else, email us or use the <Link href="/contact">contact form</Link>. A person replies {site.replyPromise}.</>}
       stats={[]}
     />
   );

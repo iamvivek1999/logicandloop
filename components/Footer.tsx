@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Icons";
 import { ConsentLink } from "./Consent";
 import { groupName, groups, servicesIn } from "@/lib/services";
-import { site, whatsappHref } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -58,7 +58,6 @@ export default function Footer() {
             <h4>Contact</h4>
             <ul>
               <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-              <li><a href={whatsappHref()} target="_blank" rel="noopener" data-analytics="whatsapp_click">WhatsApp</a></li>
               <li><Link href="/contact">Project enquiry</Link></li>
             </ul>
           </div>

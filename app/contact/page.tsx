@@ -3,13 +3,13 @@ import { Suspense } from "react";
 import ContactWizard, { ContactWizardSkeleton } from "@/components/ContactWizard";
 import "@/app/zen.css";
 import "@/app/v2-pages-c.css";
-import { Calendar, Mail, WhatsApp } from "@/components/Icons";
-import { baseOpenGraph, bookingHref, bookingReady, site, whatsappHref } from "@/lib/site";
+import { Calendar, Mail } from "@/components/Icons";
+import { baseOpenGraph, bookingHref, bookingReady, mailHref, site } from "@/lib/site";
 import { ArrowUR, HeroV2 } from "@/components/v2/parts";
 import { SectionV2 } from "@/components/v2/kit";
 
 const description =
-  "Tell us what you want to build or fix. Message Logic & Loop by form, WhatsApp or email and get a reply within one working day, with a clear next step.";
+  "Tell us what you want to build or fix. Message Logic & Loop by form or email and get a reply within one working day, with a clear next step.";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -51,9 +51,9 @@ function NewBody() {
           </div>
           <ul className="v2x-ways">
             <li>
-              <a href={whatsappHref()} target="_blank" rel="noopener" data-analytics="whatsapp_click">
-                <span className="v2x-ways__ico"><WhatsApp /></span>
-                <span><strong>WhatsApp</strong><small>Fastest reply</small></span>
+              <a href={mailHref()} data-analytics="email_click">
+                <span className="v2x-ways__ico"><Mail /></span>
+                <span><strong>Email</strong><small>{site.email}</small></span>
                 <ArrowUR />
               </a>
             </li>
@@ -61,13 +61,6 @@ function NewBody() {
               <a href={bookingHref} data-analytics="booking_click" {...(bookingReady ? { target: "_blank", rel: "noopener" } : {})}>
                 <span className="v2x-ways__ico"><Calendar /></span>
                 <span><strong>Book a call</strong><small>30 minutes, free</small></span>
-                <ArrowUR />
-              </a>
-            </li>
-            <li>
-              <a href={`mailto:${site.email}`}>
-                <span className="v2x-ways__ico"><Mail /></span>
-                <span><strong>Email</strong><small>{site.email}</small></span>
                 <ArrowUR />
               </a>
             </li>

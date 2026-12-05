@@ -593,7 +593,7 @@ input, select, textarea, button { font-family: var(--sans); }
 .dock__text { font-size: 0.92rem; font-weight: 500; margin-right: 8px; white-space: nowrap; }
 .dock__book { padding: 11px 18px; border-radius: 999px; background: var(--marigold); color: var(--graphite); font-weight: 650; font-size: 0.9rem; line-height: 1; white-space: nowrap; transition: background-color .15s; }
 .dock__book:hover { background: #fff; }
-.dock__wa { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #25d366; color: #fff; transition: transform .15s; }
+.dock__wa { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #d3eadb; color: #1d2620; transition: transform .15s; }
 .dock__wa:hover { transform: scale(1.06); }
 .dock__wa svg { width: 22px; height: 22px; }
 .dock :focus-visible { outline-color: var(--marigold); }

@@ -4,13 +4,13 @@
  */
 import Link from "next/link";
 import UseCases from "@/components/UseCases";
-import { WhatsApp } from "@/components/Icons";
+import { Mail } from "@/components/Icons";
 import ExpandAgents from "@/components/fx/ExpandAgents";
 import ConvergeText from "@/components/fx/ConvergeText";
 import Magnetic from "@/components/fx/Magnetic";
 import ScrollWords from "@/components/fx/ScrollWords";
 import DotField from "@/components/fx/DotField";
-import { bookingHref, bookingReady, whatsappHref } from "@/lib/site";
+import { bookingHref, bookingReady, mailHref } from "@/lib/site";
 import Cta from "@/components/Cta";
 
 
@@ -156,7 +156,7 @@ export function Closing() {
             <Magnetic>
               <Cta href={bookingHref} size="lg" external={bookingReady} analytics="booking_click">Book a 30-minute call</Cta>
             </Magnetic>
-            <Cta href={whatsappHref()} kind="secondary" size="lg" external icon={<WhatsApp className="ico" />} arrow={false} analytics="whatsapp_click">WhatsApp us</Cta>
+            <Cta href={mailHref()} kind="secondary" size="lg" icon={<Mail className="ico" />} arrow={false} analytics="email_click">Email us</Cta>
           </div>
         </div>
       </section>

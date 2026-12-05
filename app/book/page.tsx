@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import BookCall from "@/components/BookCall";
-import { baseOpenGraph, site, whatsappHref } from "@/lib/site";
+import { baseOpenGraph, mailHref, site } from "@/lib/site";
 import "@/app/zen.css";
 import "@/app/v2-pages-c.css";
 import { HeroV2 } from "@/components/v2/parts";
@@ -45,7 +45,7 @@ function NewBody() {
               <li>Timeline, the way we&rsquo;d work together and a rough cost.</li>
             </ol>
           </div>
-          <p className="v2x-alt">Rather write it down? <Link href="/contact">Send us a brief</Link> or <a href={whatsappHref("Hi, I'd like to book a 30-minute call.")} target="_blank" rel="noopener">message us on WhatsApp</a>. You can also email {site.email}.</p>
+          <p className="v2x-alt">Rather write it down? <Link href="/contact">Send us a brief</Link> or <a href={mailHref("Booking a 30-minute call")}>email {site.email}</a>.</p>
         </aside>
       </div>
     </SectionV2>

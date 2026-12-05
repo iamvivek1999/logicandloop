@@ -3,7 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { validateContact, type ContactErrors } from "@/lib/contact";
-import { site, whatsappHref } from "@/lib/site";
+import { mailHref, site } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { Check } from "./Icons";
 import Cta from "@/components/Cta";
@@ -122,7 +122,7 @@ export default function BookCall() {
           <Check />
           <p className="zw-q">Requested: {fmtDay(slot)}, {fmtTime(slot)}.</p>
           <p className="zw-muted">We&rsquo;ll confirm by email {site.replyPromise}, with a video-call link.</p>
-          <Cta href={whatsappHref("Hi, I just requested a call.")} kind="secondary" external>Confirm faster on WhatsApp</Cta>
+          <Cta href={mailHref("About the call I just requested")} kind="secondary">Email us</Cta>
         </motion.div>
       </div>
     );
@@ -250,7 +250,7 @@ export default function BookCall() {
                 <label><span>What would you like to discuss? <small>(optional)</small></span><textarea name="note" rows={3} /></label>
                 <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="zw-honey" />
               </div>
-              {state === "failed" && <p className="zw-err" role="alert" style={{ marginTop: 14 }}>That didn&rsquo;t send. Please try again, or <a href={whatsappHref("Hi, I'd like to book a 30-minute call.")} target="_blank" rel="noopener">book on WhatsApp</a>.</p>}
+              {state === "failed" && <p className="zw-err" role="alert" style={{ marginTop: 14 }}>That didn&rsquo;t send. Please try again, or <a href={mailHref("Booking a 30-minute call")}>book by email</a>.</p>}
               <div className="zw-nav">
                 <span className="zw-fine" style={{ margin: 0 }}>Free · no preparation needed</span>
                 <Cta type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Request this time"}</Cta>

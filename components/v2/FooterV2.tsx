@@ -3,7 +3,7 @@ import { Logo } from "@/components/Icons";
 import { ConsentLink } from "@/components/Consent";
 import { groups, servicesIn } from "@/lib/services";
 import { industries } from "@/lib/industries";
-import { site, whatsappHref } from "@/lib/site";
+import { site } from "@/lib/site";
 import TicTacToe from "./TicTacToe";
 import FooterForm from "./FooterForm";
 import "./footer-game.css";
@@ -70,7 +70,6 @@ export default function FooterV2() {
             <TicTacToe />
             <p className="v2-foot__contact">
               <a href={`mailto:${site.email}`}>{site.email}</a>
-              <a href={whatsappHref()} target="_blank" rel="noopener" data-analytics="whatsapp_click">WhatsApp</a>
             </p>
           </div>
         </div>

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { WhatsApp } from "./Icons";
-import { bookingHref, bookingReady, whatsappHref } from "@/lib/site";
+import { Mail } from "./Icons";
+import { bookingHref, bookingReady, mailHref } from "@/lib/site";
 
 /**
  * The floating action pill. It stays out of the way on the first screen, slides
@@ -35,8 +35,8 @@ export default function Dock() {
       <a className="dock__book" href={bookingHref} {...(bookingReady ? { target: "_blank", rel: "noopener" } : {})}>
         Book a call
       </a>
-      <a className="dock__wa" href={whatsappHref()} target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
-        <WhatsApp />
+      <a className="dock__wa" href={mailHref()} aria-label="Email us">
+        <Mail />
       </a>
     </div>
   );

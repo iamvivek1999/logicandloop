@@ -1,6 +1,6 @@
 import Cta from "@/components/Cta";
 import CtaTry from "@/components/lab/CtaTry";
-import { WhatsApp } from "@/components/Icons";
+import { Mail } from "@/components/Icons";
 import { CTA_LOOK, CTA_LOOKS } from "@/lib/cta";
 
 /** Every call-to-action look side by side, on light and on dark, at every size. */
@@ -33,7 +33,7 @@ export default function CtaLab() {
               </div>
               <div className="lab-cta__row">
                 <Cta look={l.id} href="/contact" size="sm">Let&rsquo;s talk</Cta>
-                <Cta look={l.id} size="sm" kind="secondary" icon={<WhatsApp className="ico" />} arrow={false}>WhatsApp us</Cta>
+                <Cta look={l.id} size="sm" kind="secondary" icon={<Mail className="ico" />} arrow={false}>Email us</Cta>
                 <Cta look={l.id} size="sm" disabled>Sending…</Cta>
               </div>
             </div>

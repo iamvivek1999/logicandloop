@@ -54,6 +54,10 @@ export const baseOpenGraph = {
   locale: "en_IN",
 } as const;
 
+/** A mailto link to the company inbox, with an optional subject. */
+export const mailHref = (subject = "A project for Logic & Loop") =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+
 export const whatsappHref = (text = site.whatsappMessage) =>
   `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
 

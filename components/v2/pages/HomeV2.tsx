@@ -10,11 +10,11 @@ import Link from "next/link";
 import HeroLoop from "@/components/home/HeroLoop";
 import { run } from "@/components/home/sections";
 import Photo, { Cover, type PhotoName } from "@/components/Photo";
-import { WhatsApp } from "@/components/Icons";
+import { Mail } from "@/components/Icons";
 import { ArrowUR, IndustryTable } from "@/components/v2/parts";
 import { IconV2, PhotoCards, RowTable, SectionV2, SplitV2, StatsV2, StepsV2, type IconName } from "@/components/v2/kit";
 import { groups, servicesIn } from "@/lib/services";
-import { bookingHref, whatsappHref } from "@/lib/site";
+import { bookingHref, mailHref } from "@/lib/site";
 import "@/app/v2-home.css";
 import Cta from "@/components/Cta";
 
@@ -271,7 +271,7 @@ export function ClosingV2() {
     >
       <div className="v2x-home-close">
         <Cta href={bookingHref} analytics="booking_click" dark>Book a 30-minute call</Cta>
-        <Cta href={whatsappHref()} kind="secondary" dark external icon={<WhatsApp className="ico" />} arrow={false} analytics="whatsapp_click">WhatsApp us</Cta>
+        <Cta href={mailHref()} kind="secondary" dark icon={<Mail className="ico" />} arrow={false} analytics="email_click">Email us</Cta>
       </div>
     </SectionV2>
   );

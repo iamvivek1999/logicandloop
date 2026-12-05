@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import CtaBand from "@/components/CtaBand";
-import { baseOpenGraph, whatsappHref } from "@/lib/site";
+import { baseOpenGraph, mailHref } from "@/lib/site";
 import Faq from "@/components/fx/Faq";
 import { industries } from "@/lib/industries";
 import MinuteStory from "@/components/v2/MinuteStory";
@@ -130,7 +130,7 @@ function NewHead() {
       intro="Leads go cold while they wait for a reply. Minute One answers on WhatsApp within a minute, handles routine questions, qualifies the lead and books the next step: a site visit, consultation, counselling call, product demo or discovery call."
       cta="Get a free lead-response audit"
       ctaHref="/contact?topic=minute-one"
-      secondary={{ href: whatsappHref("Hi, I'd like to see a Minute One demo."), label: "See a live demo on WhatsApp", external: true }}
+      secondary={{ href: mailHref("Minute One demo"), label: "Ask for a live demo by email" }}
       image={{ cover: "minute-one" }}
       stats={[]}
       footnote={<p className="v2x-fine">A free audit and a 60-day pilot. You pay only if qualified next steps go up.</p>}

@@ -5,7 +5,7 @@ import ScrollWords from "@/components/fx/ScrollWords";
 // import Leaders from "@/components/Leaders"; // used by the hidden Leadership section
 import CtaBand from "@/components/CtaBand";
 import { groups, servicesIn } from "@/lib/services";
-import { baseOpenGraph, site, whatsappHref } from "@/lib/site";
+import { baseOpenGraph, site } from "@/lib/site";
 import { HeroV2 } from "@/components/v2/parts";
 import { PhotoCards, RowTable, SectionV2, StepsV2 } from "@/components/v2/kit";
 import "@/app/v2-pages-b.css";
@@ -30,7 +30,7 @@ const principles = [
   },
   {
     h: `A reply ${site.replyPromise}`,
-    p: "Send a message on WhatsApp or by email. We answer within one working day, usually much faster.",
+    p: "Send us an email or a brief through the contact form. We answer within one working day, usually much faster.",
   },
 ];
 
@@ -91,7 +91,6 @@ function NewSections() {
     { name: "What we do", text: "Technology services: software engineering, AI, automation, and hiring assessments" },
     { name: "Replies", text: site.replyPromise.charAt(0).toUpperCase() + site.replyPromise.slice(1) },
     { name: "Email", text: <a href={`mailto:${site.email}`}>{site.email}</a> },
-    { name: "WhatsApp", text: <a href={whatsappHref()} target="_blank" rel="noopener">Message us</a> },
     { name: "Website", text: <a href={site.url}>{site.url.replace(/^https?:\/\//, "")}</a> },
   ];
   return (

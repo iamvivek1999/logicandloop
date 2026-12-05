@@ -4,7 +4,7 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { serviceBySlug } from "@/lib/services";
 import { isTopic, topicLabel, validateContact, type ContactErrors } from "@/lib/contact";
-import { site, whatsappHref } from "@/lib/site";
+import { mailHref, site } from "@/lib/site";
 import { trackEvent } from "@/lib/analytics";
 import { Check } from "./Icons";
 import Cta from "@/components/Cta";
@@ -108,8 +108,8 @@ export default function ContactWizard() {
         <div className="zw-card zw-done" role="status">
           <Check />
           <p className="zw-q">Thanks, it&rsquo;s with us.</p>
-          <p className="zw-muted">We&rsquo;ll reply {site.replyPromise}. If it&rsquo;s urgent, WhatsApp is the fastest way to reach us.</p>
-          <Cta href={whatsappHref()} kind="secondary" external>Message us on WhatsApp</Cta>
+          <p className="zw-muted">We&rsquo;ll reply {site.replyPromise}. If it&rsquo;s urgent, email us at {site.email}.</p>
+          <Cta href={mailHref("Urgent: my project brief")} kind="secondary">Email us</Cta>
         </div>
       </div>
     );
@@ -167,7 +167,7 @@ export default function ContactWizard() {
               <label><span>Anything else we should know? <small>(optional)</small></span><textarea name="note" rows={3} /></label>
               <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="zw-honey" />
             </div>
-            {state === "failed" && <p className="zw-err" role="alert" style={{ marginTop: 14 }}>That didn&rsquo;t send. Please try again, or <a href={whatsappHref()} target="_blank" rel="noopener">message us on WhatsApp</a>.</p>}
+            {state === "failed" && <p className="zw-err" role="alert" style={{ marginTop: 14 }}>That didn&rsquo;t send. Please try again, or <a href={mailHref()}>email us</a>.</p>}
             <div className="zw-nav">
               <button type="button" className="zw-back" onClick={() => setStep(2)}>← Back</button>
               <Cta type="submit" disabled={state === "sending"}>{state === "sending" ? "Sending…" : "Send"}</Cta>

@@ -8,6 +8,6 @@ export default function OG() {
   return ogCard({
     kicker: "Contact",
     title: "Tell us what you want to build.",
-    footer: "We reply within one working day · WhatsApp, email or a call",
+    footer: "We reply within one working day · email or a call",
   });
 }
