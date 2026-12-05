@@ -19,6 +19,7 @@ import Dock from "@/components/Dock";
 import Consent from "@/components/Consent";
 import Motion from "@/components/Motion";
 import Analytics from "@/components/Analytics";
+import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import SmoothScroll from "@/components/fx/SmoothScroll";
 import Intro from "@/components/Intro";
 import Glass from "@/components/Glass";
@@ -120,6 +121,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Glass />
         <Consent />
         <Analytics />
+        <VercelAnalytics />
         <Motion />
         <SmoothScroll />
       </body>
