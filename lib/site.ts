@@ -9,9 +9,6 @@ export const site = {
   // Cloudflare Email Routing forwards this address to logicandloophq@gmail.com;
   // Gmail sends as it through Resend SMTP. Contact-form enquiries go here too.
   email: "hello@logicandloop.vivekbhange.tech",
-  // International format, digits only: 91 + 10-digit number.
-  whatsappNumber: "918766008893",
-  whatsappMessage: "Hi Logic & Loop, I'd like to talk about a project.",
   // Your Calendly / Google Calendar appointment link. While it still contains
   // "your-link", every "Book a call" button opens the contact page instead.
   bookingUrl: "https://calendly.com/your-link",
@@ -59,9 +56,6 @@ export const baseOpenGraph = {
 /** A mailto link to the company inbox, with an optional subject. */
 export const mailHref = (subject = "A project for Logic & Loop") =>
   `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
-
-export const whatsappHref = (text = site.whatsappMessage) =>
-  `https://wa.me/${site.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
 // Remembers that the visitor closed the announcement bar. Change the value when
 // the announcement changes, so everyone sees the new one.

@@ -1,24 +1,19 @@
 import { describe, expect, it } from "vitest";
-import { bookingHref, bookingReady, site, whatsappHref } from "@/lib/site";
+import { bookingHref, bookingReady, mailHref, site } from "@/lib/site";
 
-describe("WhatsApp links", () => {
-  it("uses an international number with digits only", () => {
-    expect(site.whatsappNumber).toMatch(/^\d{11,15}$/);
+describe("email links", () => {
+  it("opens a message to the site's address with a default subject", () => {
+    const url = new URL(mailHref());
+    expect(url.protocol).toBe("mailto:");
+    expect(url.pathname).toBe(site.email);
+    expect(url.searchParams.get("subject")).toBe("A project for Logic & Loop");
   });
 
-  it("builds a wa.me link with the default message", () => {
-    const url = new URL(whatsappHref());
-    expect(url.origin).toBe("https://wa.me");
-    expect(url.pathname).toBe(`/${site.whatsappNumber}`);
-    expect(url.searchParams.get("text")).toBe(site.whatsappMessage);
-  });
-
-  it("encodes a custom message so it arrives intact", () => {
-    const text = "Hi! Pricing for 5 & 10 users? 50% off / ₹2 lakh #urgent";
-    const url = new URL(whatsappHref(text));
-    expect(url.searchParams.get("text")).toBe(text);
-    // Raw spaces, "&" or "#" in the text would cut the message short.
-    expect(whatsappHref(text).split("?text=")[1]).not.toMatch(/[ &#?]/);
+  it("encodes a custom subject so it arrives intact", () => {
+    const subject = "Pricing for 5 & 10 users? 50% off #urgent";
+    expect(new URL(mailHref(subject)).searchParams.get("subject")).toBe(subject);
+    // Raw spaces, "&" or "#" in the subject would cut it short.
+    expect(mailHref(subject).split("?subject=")[1]).not.toMatch(/[ &#?]/);
   });
 });
 
