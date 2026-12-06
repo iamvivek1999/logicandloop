@@ -25,8 +25,9 @@
   transition: transform .2s var(--ease-out, ease), background-color .2s, color .2s, border-color .2s, box-shadow .2s;
 }
 .cta--dark,
-html[data-nav-on="dark"] .snav .cta,
-html:not([data-nav-on]):has(main > .hh:first-child) .snav .cta {
+/* the bar's button over a dark hero; the menu sheet is white, so its button keeps the light look */
+html[data-nav-on="dark"] .snav .cta:not(.snav__cta--wide),
+html:not([data-nav-on]):has(main > .hh:first-child) .snav .cta:not(.snav__cta--wide) {
   --k: #ffffff; --k-inv: #12201f; --k-line: rgba(255, 255, 255, .38);
   --k-brand: #ffffff; --k-brand-ink: #12201f;
 }

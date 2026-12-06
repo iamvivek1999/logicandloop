@@ -49,7 +49,8 @@
 .snav__rows i { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font: normal 600 12px var(--sans); color: #5a655f; }
 @media (prefers-reduced-motion: reduce) { .snav__rows a { transition: none; } }
 
-.snav__sheet { pointer-events: auto; position: absolute; top: 74px; left: 12px; right: 12px; display: grid; gap: 2px; padding: 14px; border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -20px rgba(18, 54, 58, .4); max-height: calc(100svh - 100px); overflow: auto; }
+/* The sheet is always white, so it resets the ink that .snav turns white over dark backgrounds. */
+.snav__sheet { --ink: #12201f; color: var(--ink); pointer-events: auto; position: absolute; top: 74px; left: 12px; right: 12px; display: grid; gap: 2px; padding: 14px; border-radius: 22px; background: #fff; box-shadow: 0 30px 60px -20px rgba(18, 54, 58, .4); max-height: calc(100svh - 100px); overflow: auto; }
 .snav__sheet a:not(.snav__cta) { padding: 14px 10px; font-size: 18px; border-bottom: 1px solid var(--line); color: var(--ink); }
 .snav__sheet a[aria-current="page"] { color: var(--spr); font-weight: 650; }
 .snav__cta--wide { margin-top: 10px; }
